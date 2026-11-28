@@ -22,6 +22,7 @@ const SCRIPTS = {
   lintSkills: path.join(REPO_ROOT, "skills", "write-and-eval-skill", "scripts", "lint-skills.mjs"),
   routingEval: path.join(REPO_ROOT, "benchmarks", "routing-eval", "run-routing-eval.mjs"),
   checkBundle: path.join(REPO_ROOT, "scripts", "check-bundle.mjs"),
+  installAntigravityPlugin: path.join(REPO_ROOT, "scripts", "install-antigravity-plugin.mjs"),
 };
 
 async function runNode(scriptPath, args = []) {
@@ -669,6 +670,96 @@ async function main() {
       for (const [text, patterns] of checks) {
         for (const pattern of patterns) assert(pattern.test(text), `requirements inventory rule missing: ${pattern}`);
       }
+      const grillTokens = Math.ceil(Buffer.byteLength(await read("grill-requirements", "SKILL.md"), "utf8") / 4);
+      assert(grillTokens <= 2100, `grill-requirements/SKILL.md should stay <= 2100 est. tokens, got ${grillTokens}`);
+    });
+
+    await test("scaffold-docs.mjs and validate-catalogs.mjs enforce UC/BR linkage and scoped NFR rules", async () => {
+      const fullDir = path.join(tempRoot, "inv-full");
+      const minDir = path.join(tempRoot, "inv-min");
+      assert((await runNode(SCRIPTS.scaffoldDocs, ["--target", fullDir, "--profile", "full"])).code === 0, "full scaffold");
+      assert((await runNode(SCRIPTS.scaffoldDocs, ["--target", minDir, "--profile", "minimal"])).code === 0, "minimal scaffold");
+
+      const prd = await readFile(path.join(fullDir, "02_PRD.md"), "utf8");
+      const srs = await readFile(path.join(fullDir, "03_SRS.md"), "utf8");
+      const flows = await readFile(path.join(fullDir, "04_Flows.md"), "utf8");
+      const rtm = await readFile(path.join(fullDir, "11_Traceability.md"), "utf8");
+      assert(/## Use Case Catalog/.test(prd) && /\bUC-001\b/.test(prd), "02_PRD.md must include the global UC catalog");
+      assert(/### UC-001:/.test(flows), "04_Flows.md must include per-UC specification");
+      assert(/### Feature:/.test(srs) && /Use Case \/ Business Rule/.test(srs) && /\bUC-001\b/.test(srs), "03_SRS.md must group FRs by feature with UC/BR column");
+      assert(/### System-Wide/.test(srs) && /### Feature-Specific/.test(srs), "03_SRS.md must split NFRs into System-Wide and Feature-Specific");
+      assert(/Use Case \/ Business Rule \/ Priority/.test(rtm) && /\bUC-001\b/.test(rtm), "11_Traceability.md must start RTM traceability at UC/BR");
+
+      const minSpec = await readFile(path.join(minDir, "01_Spec.md"), "utf8");
+      const minRtm = await readFile(path.join(minDir, "03_Plan_RTM.md"), "utf8");
+      assert(/## Use Case Catalog/.test(minSpec) && /### UC-001:/.test(minSpec) && /### Feature:/.test(minSpec) && /### System-Wide/.test(minSpec) && /### Feature-Specific/.test(minSpec), "minimal 01_Spec.md must mirror UC/FR/NFR inventory structure");
+      assert(/\bUC-001\b/.test(minRtm), "minimal 03_Plan_RTM.md must cite UC-001");
+
+      const reqPath = path.join(fullDir, "catalogs", "requirements.json");
+      const baseCatalog = JSON.parse(await readFile(reqPath, "utf8"));
+      assert(baseCatalog.requirements[0].useCase === "UC-001", "scaffolded FR-001 must set useCase UC-001");
+      assert(baseCatalog.requirements[1].scope === "system", "scaffolded NFR-001 must set scope system");
+
+      // Valid feature-specific NFR override passes --strict when documented
+      const srsWithOverride = `${srs}\n| NFR-002 | Records | Overrides NFR-001 | Performance | Bulk import time (s) | <= 5s | 1,000 rows | Automated benchmark | Planned |\n`;
+      const rtmWithOverride = `${rtm}| NFR-002 | Records (overrides NFR-001) / P1 | ADR-001 | API-001 | TBD | TBD | Planned |\n`;
+      await writeFile(path.join(fullDir, "03_SRS.md"), srsWithOverride, "utf8");
+      await writeFile(path.join(fullDir, "11_Traceability.md"), rtmWithOverride, "utf8");
+      baseCatalog.requirements.push({
+        id: "NFR-002",
+        type: "NFR",
+        scope: "feature",
+        feature: "Records",
+        overrides: "NFR-001",
+        priority: "P1",
+        title: "Bulk record import completes within 5s",
+        source: "03_SRS.md",
+        acceptance: "p95 bulk import <= 5s for 1,000 rows",
+        testCases: [],
+        status: "Planned",
+        evidence: "",
+      });
+      await writeFile(reqPath, JSON.stringify(baseCatalog, null, 2), "utf8");
+      const validOverride = await runNode(SCRIPTS.validateCatalogs, ["--docs", fullDir, "--strict", "--json"]);
+      assert(validOverride.code === 0, `valid feature-specific NFR override must pass:\n${validOverride.stdout}`);
+
+      // Invalid useCase format, missing useCase in narrative/RTM, and malformed NFR scope/overrides fail
+      const badCases = [
+        [(c) => { c.requirements[0].useCase = "STORY-1"; }, "invalid useCase"],
+        [(c) => { c.requirements[0].useCase = "UC-099"; }, "UC-099"],
+        [(c) => { c.requirements[0].scope = "system"; }, "only allowed on NFR"],
+        [(c) => { delete c.requirements[2].feature; }, "missing \"feature\""],
+        [(c) => { delete c.requirements[2].overrides; }, "must specify \"overrides\""],
+        [(c) => { c.requirements[2].overrides = "NFR-999"; }, "unknown system-wide NFR \"NFR-999\""],
+      ];
+      for (const [mutate, expected] of badCases) {
+        const clone = structuredClone(baseCatalog);
+        mutate(clone);
+        await writeFile(reqPath, JSON.stringify(clone, null, 2), "utf8");
+        const check = await runNode(SCRIPTS.validateCatalogs, ["--docs", fullDir, "--strict", "--json"]);
+        const report = JSON.parse(check.stdout);
+        const combined = [...report.errors, ...report.warnings].join("\n");
+        assert(check.code !== 0 && combined.includes(expected), `expected failure matching "${expected}", got:\n${combined}`);
+      }
+    });
+
+    await test("se-skills-bundle README stays plain-language and Antigravity plugin builds cleanly", async () => {
+      const bundleReadme = await readFile(path.join(REPO_ROOT, "se-skills-bundle", "README.md"), "utf8");
+      assert(!/Socratic clarification & proportional Risk Sweep Gate/.test(bundleReadme), "bundle README should use plain-language summaries");
+      assert(/Mini-Spec/.test(bundleReadme) && /use cases/.test(bundleReadme), "bundle README should reflect current plain-language skill scope");
+
+      const pluginDest = path.join(tempRoot, "agy-plugin");
+      const build = await runNode(SCRIPTS.installAntigravityPlugin, ["--dest", pluginDest]);
+      assert(build.code === 0, `install-antigravity-plugin failed:\n${build.stdout}\n${build.stderr}`);
+      const rules = await readFile(path.join(pluginDest, "rules", "AGENTS.md"), "utf8");
+      const workflow = await readFile(path.join(pluginDest, "skills", "softwareskill-00-workflow", "SKILL.md"), "utf8");
+      const grill = await readFile(path.join(pluginDest, "skills", "softwareskill-01-grill-requirements", "SKILL.md"), "utf8");
+      assert(/## Step 1: Standard Path/.test(rules), "plugin rules/AGENTS.md must include Standard Path");
+      assert(/## Step 1: Standard Path Check/.test(workflow) && /Fast,\s+Standard,\s+and\s+Full\s+Paths/i.test(workflow), "plugin 00-workflow must describe Fast, Standard, and Full Paths");
+      assert(/Phase 4: Agree the Requirements Inventory/.test(grill) && /Clarify a request by interviewing/.test(grill), "plugin 01-grill-requirements must carry latest SKILL.md");
+
+      const lint = await runNode(SCRIPTS.lintSkills, ["--skills", path.join(pluginDest, "skills"), "--strict"]);
+      assert(lint.code === 0 && lint.stdout.includes("18 skill(s)"), `generated Antigravity plugin skills must pass strict lint:\n${lint.stdout}\n${lint.stderr}`);
     });
 
     await test("check-bundle.mjs passes on the repository and reports each kind of bundle drift", async () => {

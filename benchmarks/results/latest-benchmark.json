@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T15:11:58.937Z",
+  "generatedAt": "2026-11-28T16:36:26.382Z",
   "benchmarkVersion": "2.4.0",
   "environment": {
     "platform": "win32",
@@ -197,12 +197,12 @@
   "contextFootprint": {
     "tokenHeuristic": "bytes / 4 (approximate English Markdown estimate)",
     "skillCount": 17,
-    "avgSkillLines": 61.6,
-    "avgSkillTokens": 1405,
+    "avgSkillLines": 61.2,
+    "avgSkillTokens": 1358,
     "alwaysLoadedFrontmatterTokens": 1468,
-    "totalSkillBodyTokens": 23879,
-    "totalReferenceTokens": 22153,
-    "progressiveDisclosureOffloadPct": 48.1,
+    "totalSkillBodyTokens": 23080,
+    "totalReferenceTokens": 22469,
+    "progressiveDisclosureOffloadPct": 49.3,
     "singleSkillActivationSavingPct": 93.8,
     "skills": [
       {
@@ -273,9 +273,9 @@
         "estSkillTokens": 1441,
         "estFrontmatterTokens": 78,
         "refFiles": 1,
-        "refWords": 533,
-        "refBytes": 4514,
-        "estRefTokens": 1129
+        "refWords": 676,
+        "refBytes": 5779,
+        "estRefTokens": 1445
       },
       {
         "name": "domain-and-spec",
@@ -315,10 +315,10 @@
       },
       {
         "name": "grill-requirements",
-        "skillLines": 80,
-        "skillWords": 1357,
-        "skillBytes": 9493,
-        "estSkillTokens": 2374,
+        "skillLines": 73,
+        "skillWords": 887,
+        "skillBytes": 6298,
+        "estSkillTokens": 1575,
         "estFrontmatterTokens": 91,
         "refFiles": 1,
         "refWords": 1185,
@@ -414,51 +414,51 @@
   "operationalLatencyMs": {
     "validateSkills": {
       "runs": 3,
-      "minMs": 1643.24,
-      "medianMs": 1659.14,
-      "maxMs": 1701.44
+      "minMs": 1401.51,
+      "medianMs": 1413.87,
+      "maxMs": 1460.76
     },
     "scaffoldMinimal": {
       "runs": 3,
-      "minMs": 90.74,
-      "medianMs": 94.58,
-      "maxMs": 96.02
+      "minMs": 74.68,
+      "medianMs": 77.16,
+      "maxMs": 91.77
     },
     "scaffoldFull18Docs": {
       "runs": 3,
-      "minMs": 105.04,
-      "medianMs": 108.43,
-      "maxMs": 112.22
+      "minMs": 87.38,
+      "medianMs": 90.31,
+      "maxMs": 116.24
     },
     "validateCatalogsStrict": {
       "runs": 3,
-      "minMs": 107.11,
-      "medianMs": 110.62,
-      "maxMs": 117.55
+      "minMs": 92.57,
+      "medianMs": 94.03,
+      "maxMs": 97.44
     },
     "buildOfflinePortal18Pages": {
       "runs": 3,
-      "minMs": 121.3,
-      "medianMs": 125.16,
-      "maxMs": 128.64
+      "minMs": 103.15,
+      "medianMs": 107.18,
+      "maxMs": 107.47
     },
     "checkPortalStrict18Pages": {
       "runs": 3,
-      "minMs": 145.23,
-      "medianMs": 146.39,
-      "maxMs": 150.44
+      "minMs": 112.48,
+      "medianMs": 119.55,
+      "maxMs": 121.22
     },
     "installAllSkillsWithBootstrap": {
       "runs": 3,
-      "minMs": 314.85,
-      "medianMs": 322.52,
-      "maxMs": 326.78
+      "minMs": 246.27,
+      "medianMs": 259.17,
+      "maxMs": 299.35
     },
     "worktreeCreateStatusClean": {
       "runs": 3,
-      "minMs": 625.91,
-      "medianMs": 630.03,
-      "maxMs": 635.47
+      "minMs": 663.33,
+      "medianMs": 663.78,
+      "maxMs": 671.65
     }
   },
   "driftAndPortalFaultInjection": {
@@ -678,12 +678,12 @@
   "empiricalFixtureSanity": {
     "S3": {
       "passed": true,
-      "durationMs": 290.84,
+      "durationMs": 147.59,
       "fixturePath": "benchmarks/scenarios/fixtures/quota-service/quota.test.mjs"
     },
     "S7": {
       "passed": true,
-      "durationMs": 222.49,
+      "durationMs": 153.41,
       "fixturePath": "benchmarks/scenarios/fixtures/task-service/tasks.test.mjs"
     }
   }

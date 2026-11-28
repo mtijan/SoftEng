@@ -1,6 +1,6 @@
 # Software Engineering Skills v2.4 — Benchmark Report
 
-- **Generated:** `2026-11-28` (`v2.4.0`, evolution `v2.0` -> `v2.1` -> `v2.2` -> `v2.3` -> `v2.4`); every measured number in Section 1 comes from the run at `2026-11-28T15:11:58Z`
+- **Generated:** `2026-11-28` (`v2.4.0`, evolution `v2.0` -> `v2.1` -> `v2.2` -> `v2.3` -> `v2.4`); every measured number in Section 1 comes from the run at `2026-11-28T16:36:26Z`
 - **Measured Environment:** `win32` (`x64`), Node.js `v22.23.4`, `0` external npm dependencies
 - **Raw Measured Artifact:** [results/latest-benchmark.json](./results/latest-benchmark.json)
 - **Rubric Source:** [rubric-matrix.json](./rubric-matrix.json)
@@ -27,13 +27,13 @@ Token counts use the explicit heuristic `ceil(bytes / 4)` for English Markdown.
 | Metric | v2.0 (10) | v2.2 (14) | v2.3 (15) | v2.4 (17) |
 | --- | --- | --- | --- | --- |
 | Total modular skills | `10` | `14` | `15` | **`17`** |
-| Average `SKILL.md` length | `52.6` lines (~`971` tok) | `60.5` lines (~`1,184` tok) | `60.5` lines (~`1,199` tok) | **`61.6` lines (~`1,405` tok)** |
+| Average `SKILL.md` length | `52.6` lines (~`971` tok) | `60.5` lines (~`1,184` tok) | `60.5` lines (~`1,199` tok) | **`61.2` lines (~`1,358` tok)** |
 | Always-loaded frontmatter metadata (all skills) | ~`895` tokens | ~`1,302` tokens | ~`1,412` tokens | ~**`1,468` tokens** |
-| Total `SKILL.md` body tokens | ~`9,711` tokens | ~`16,582` tokens | ~`17,982` tokens | ~**`23,879` tokens** |
-| Total tokens offloaded to `references/` | ~`9,428` (`49.3%`) | ~`12,497` (`43.0%`) | ~`14,930` (`45.4%`) | ~**`22,153` (`48.1%`)** |
+| Total `SKILL.md` body tokens | ~`9,711` tokens | ~`16,582` tokens | ~`17,982` tokens | ~**`23,080` tokens** |
+| Total tokens offloaded to `references/` | ~`9,428` (`49.3%`) | ~`12,497` (`43.0%`) | ~`14,930` (`45.4%`) | ~**`22,469` (`49.3%`)** |
 | Single-skill activation savings vs monolithic load | `90.3%` | `91.5%` | `92.1%` | **`93.8%`** |
 
-The always-loaded metadata fell from ~`1,679` to ~`1,468` tokens (−12.6%) when the 17 descriptions were rewritten in plain language (250–334 characters each, down from 287–443). The requirements inventory (use cases, per-feature `FR`s, scoped `NFR`s) then added ~`960` tokens to the `grill-requirements` and `domain-and-spec` bodies and ~`1,250` to their references, paid only when those skills load; the always-loaded metadata did not change.
+The always-loaded metadata fell from ~`1,679` to ~`1,468` tokens (−12.6%) when the 17 descriptions were rewritten in plain language (250–334 characters each, down from 287–443). Tightening `grill-requirements/SKILL.md` cut its body from ~`2,374` to ~`1,575` tokens while keeping all requirements-inventory gates intact, lifting progressive-disclosure offload to `49.3%` with zero change to always-loaded metadata.
 
 Per-skill breakdown (`v2.4`):
 
@@ -44,11 +44,11 @@ Per-skill breakdown (`v2.4`):
 | `compound-learnings` | 56 | 987 | 90 | 1 | 627 |
 | `design-architecture` | 69 | 1,835 | 95 | 2 | 2,739 |
 | `diagnose-bug` | 63 | 1,405 | 75 | 0 | 0 |
-| `docs-portal-and-drift` | 71 | 1,441 | 78 | 1 | 1,129 |
+| `docs-portal-and-drift` | 71 | 1,441 | 78 | 1 | 1,445 |
 | `domain-and-spec` | 73 | 1,755 | 92 | 3 | 3,767 |
 | `exploratory-qa` | 56 | 1,159 | 91 | 2 | 1,857 |
 | `git-worktree-and-slices` | 73 | 1,253 | 94 | 1 | 596 |
-| `grill-requirements` | 80 | 2,374 | 91 | 1 | 2,135 |
+| `grill-requirements` | 73 | 1,575 | 91 | 1 | 2,135 |
 | `improve-architecture` | 58 | 1,280 | 97 | 0 | 0 |
 | `release-and-ops` | 54 | 1,205 | 94 | 1 | 752 |
 | `review-and-verify` | 72 | 1,580 | 82 | 1 | 1,060 |
@@ -63,14 +63,14 @@ The session router ([AGENTS_BOOTSTRAP.md](../skills/write-and-eval-skill/assets/
 
 | CLI Operation | Min (ms) | Median (ms) | Max (ms) |
 | --- | --- | --- | --- |
-| `scaffold-docs.mjs --profile minimal` (5 docs + 6 catalogs + diagram) | 90.74 | **94.58** | 96.02 |
-| `scaffold-docs.mjs --profile full` (18 docs + 6 catalogs + diagram) | 105.04 | **108.43** | 112.22 |
-| `validate-catalogs.mjs --strict` (18 docs + 6 catalogs + TC/evidence/SVG checks) | 107.11 | **110.62** | 117.55 |
-| `build-portal.mjs` (18 offline zero-CDN HTML pages + inline SVG) | 121.30 | **125.16** | 128.64 |
-| `check-portal.mjs --strict` (18 HTML pages, links, SVGs, unsafe markup, print, no-JS) | 145.23 | **146.39** | 150.44 |
-| `install-skills.mjs --with-bootstrap` (17 skills + scripts + markers + `SKILL_ROUTER.md`) | 314.85 | **322.52** | 326.78 |
-| `worktree-helper.mjs` (`create` + `status` + `clean` on real Git repo) | 625.91 | **630.03** | 635.47 |
-| `validate-skills.mjs` (17 skills via portable `lint-skills.mjs`, 59 MD files, 25 ESM scripts) | 1,643.24 | **1,659.14** | 1,701.44 |
+| `scaffold-docs.mjs --profile minimal` (5 docs + 6 catalogs + diagram) | 74.68 | **77.16** | 91.77 |
+| `scaffold-docs.mjs --profile full` (18 docs + 6 catalogs + diagram) | 87.38 | **90.31** | 116.24 |
+| `validate-catalogs.mjs --strict` (18 docs + 6 catalogs + TC/UC/NFR/evidence/SVG checks) | 92.57 | **94.03** | 97.44 |
+| `build-portal.mjs` (18 offline zero-CDN HTML pages + inline SVG) | 103.15 | **107.18** | 107.47 |
+| `check-portal.mjs --strict` (18 HTML pages, links, SVGs, unsafe markup, print, no-JS) | 112.48 | **119.55** | 121.22 |
+| `install-skills.mjs --with-bootstrap` (17 skills + scripts + markers + `SKILL_ROUTER.md`) | 246.27 | **259.17** | 299.35 |
+| `worktree-helper.mjs` (`create` + `status` + `clean` on real Git repo) | 663.33 | **663.78** | 671.65 |
+| `validate-skills.mjs` (17 skills via portable `lint-skills.mjs`, 59 MD files, 25 ESM scripts) | 1,401.51 | **1,413.87** | 1,460.76 |
 
 ### C. Catalog & Portal Fault-Injection Accuracy (25 Cases)
 - **Confusion Matrix:** `TP = 19`, `TN = 6`, `FP = 0`, `FN = 0`
@@ -78,9 +78,9 @@ The session router ([AGENTS_BOOTSTRAP.md](../skills/write-and-eval-skill/assets/
 
 ### D. Skill-Routing Static Audit, End-to-End Tests & Packaged Bundle
 - **Routing audit (`npm run eval:routing`):** **PASS** — `17/17` skills mapped in `AGENTS_BOOTSTRAP.md` and covered in `40` prompts (`37` skill, including `4` standard-path and `2` escalation, + `3` fast-path); deterministic lexical baseline **`Top-1 35/37 (94.6%)`**, **`Top-3 35/37 (94.6%)`**, **`Fast-Path 3/3 (100.0%)`**, `0` high description overlaps (`>= 0.45` Jaccard), declared follow-up routes `31/31`, `0` forbidden routes, `0` forbidden top-1 matches. The only misses are the 2 escalation prompts, which are phrased without trigger keywords and fall outside the top 3; all 4 standard-path prompts rank `tdd-implement` first. A lexical matcher cannot read escalation triggers, so those cases are meant for live trials.
-- **End-to-end test suite (`npm test`):** **`22/22` PASS** (including anti-bloat & reuse-before-build guardrail coverage, a check that the Standard Path's steps and every escalation trigger survive full and partial router installs, a check that the requirements-inventory rules and templates are present, and a check that `check-bundle.mjs` catches each kind of bundle drift).
+- **End-to-end test suite (`npm test`):** **`24/24` PASS** (including anti-bloat & reuse-before-build guardrail coverage, Standard Path survival across full and partial router installs, requirements-inventory rules and `scaffold-docs`/`validate-catalogs` `UC`/`BR` & scoped-`NFR` enforcement, `se-skills-bundle/README.md` & Antigravity plugin build/lint verification, and `check-bundle.mjs` drift detection).
 - **Packaged release folder (`se-skills-bundle/`):** Generated via `npm run package:bundle`; `npm run check:bundle` **PASS** (`17` skills, `45` files byte-identical to `skills/` apart from installer markers, `SKILL_ROUTER.md` identical to the router rendered from `AGENTS_BOOTSTRAP.md`); verified standalone via `lint-skills.mjs --skills ./se-skills-bundle/skills --strict` (**PASS**, `17` skills).
-- **Scenario fixture baselines:** S3 `quota.test.mjs` **PASS** (`290.84 ms`); S7 `tasks.test.mjs` **PASS** (`222.49 ms`). The S7 hidden suites were checked against reference implementations kept outside the repository: S7a scores `3/20` on the unmodified fixture, `20/20` on a correct implementation, `16/20` when `Date.parse` is trusted for calendar validity, and `19/20` when a `RangeError` escapes; S7b fails only for an email-only lookup that returns several workspaces' tasks.
+- **Scenario fixture baselines:** S3 `quota.test.mjs` **PASS** (`147.59 ms`); S7 `tasks.test.mjs` **PASS** (`153.41 ms`). The S7 hidden suites were checked against reference implementations kept outside the repository: S7a scores `3/20` on the unmodified fixture, `20/20` on a correct implementation, `16/20` when `Date.parse` is trusted for calendar validity, and `19/20` when a `RangeError` escapes; S7b fails only for an email-only lookup that returns several workspaces' tasks.
 
 ---
 

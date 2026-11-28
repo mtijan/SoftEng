@@ -151,10 +151,10 @@ function buildWorkflowSkillMarkdown(prefix, nameMap) {
   return `---
 name: ${workflowName}
 description: >-
-  Show the ordered SoftwareSkill lifecycle (01-17), evaluate the Fast Path,
-  and recommend the exact skill sequence to run for the user's current
-  engineering stage. Use when starting a project, choosing which
-  ${prefix} skill to run next, or checking the end-to-end delivery workflow.
+  Show the ordered SoftwareSkill lifecycle (01-17), evaluate the Fast,
+  Standard, and Full Paths, and recommend the exact skill sequence for the
+  current task. Use when starting a project, choosing which ${prefix} skill to
+  run next, or checking the end-to-end workflow.
 ---
 
 # SoftwareSkill Workflow Order (01-17)
