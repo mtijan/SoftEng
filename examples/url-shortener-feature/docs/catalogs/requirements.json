@@ -1,0 +1,37 @@
+{
+  "requirements": [
+    {
+      "id": "FR-001",
+      "type": "FR",
+      "priority": "P0",
+      "title": "Authorized tenant creates an expiring ShortLink and resolves it before expiry",
+      "source": "01_Spec.md",
+      "acceptance": "Valid create+resolve succeeds; expired returns LINK_EXPIRED; unsafe scheme or invalid TTL rejected; mismatched idempotency key raises IDEMPOTENCY_CONFLICT",
+      "testCases": ["TC-001", "TC-002", "TC-003", "TC-005"],
+      "status": "Local verified",
+      "evidence": "evidence/test-run.txt"
+    },
+    {
+      "id": "FR-002",
+      "type": "FR",
+      "priority": "P0",
+      "title": "Only the owning tenant can revoke an existing ShortLink",
+      "source": "01_Spec.md",
+      "acceptance": "Owner revocation prevents future resolution; cross-tenant revocation raises FORBIDDEN with zero state change",
+      "testCases": ["TC-004"],
+      "status": "Local verified",
+      "evidence": "evidence/test-run.txt"
+    },
+    {
+      "id": "NFR-001",
+      "type": "NFR",
+      "priority": "P0",
+      "title": "100% rejection of unsafe URL schemes and cross-tenant revocation attempts",
+      "source": "01_Spec.md",
+      "acceptance": "Automated unit suite passes TC-003 and TC-004 with zero leakage",
+      "testCases": ["TC-003", "TC-004"],
+      "status": "Local verified",
+      "evidence": "evidence/test-run.txt"
+    }
+  ]
+}

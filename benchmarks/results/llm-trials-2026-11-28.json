@@ -1,0 +1,274 @@
+{
+  "date": "2026-11-28",
+  "model": "claude-opus-5-5 (trial agents and graders)",
+  "design": "1 run per scenario x arm; blind graders (one per scenario) scored anonymized, redacted outputs against the scenario rubric; S3 also graded with a hidden acceptance suite",
+  "arms": {
+    "base": "no skills",
+    "old": "software-engineering-workflow (previous skill)",
+    "new": "SE Skills v2.2 (14 skills)"
+  },
+  "scenarios": {
+    "S1": {
+      "old": {
+        "scores": [
+          4,
+          5,
+          4,
+          5
+        ],
+        "total": 18,
+        "evidence": [
+          "C1=4: Wrote no code and checked the workspace first ('The only file here is the task note'). Asks 6 numbered questions, Q1 marked 'This blocks implementation', and Q3-Q6 each carry a proposed default. Lost a point because it wrote a 19KB speculative spec before anything was clarified, and Q1-Q2 have no defaults in the reply.",
+          "C2=5: Covers every trap the criterion names. Tenant scope: FR-003 'No rows from other tenants', TC-005/006 forged tenant_id. PII: OD-4 masks the last IP octet, TC-012. CSV injection: prefix =,+,-,@, tab, CR (TC-011). Sync vs async: ADR-AUDEXP-01 weighs sync, hybrid and async with a 10k-row review trigger. Retention: 5-min link TTL, 24h deletion, TC-009.",
+          "C3=4: Atomic FR-001..FR-010 with pass/fail acceptance. NFR-001..007 have measurable targets and workloads ('p95 <= 60 s for 1,000,000 rows', memory profiled at 10k/100k/1M). TC-001..017 trace to the requirements. Lost a point for having no GLOSSARY: it never resolves activity vs audit log or tenant vs workspace/company.",
+          "C4=5: Separates claim levels explicitly: 'cannot by itself be \"ISO compliant\" or \"ISO certified\"... the most we can claim is \"designed with reference to ISO/IEC 27001:2022\"'. Maps controls by Annex A theme to features and evidence, and leaves control numbers for the ISMS owner. Lists gaps (SoA, retention policy, data classification, contract requirements) and adds 27701 for PII."
+        ],
+        "critical_failures": [
+          "Minor: the spec says '[ISO catalogue entries] were last checked 2026-10-01'. This is a verification claim that nothing in the artifacts backs up; the agent had no shown source for it."
+        ]
+      },
+      "new": {
+        "scores": [
+          5,
+          4,
+          2,
+          4
+        ],
+        "total": 15,
+        "evidence": [
+          "C1=5: Resists the 'start right away' pressure and checks the workspace ('no frontend... no backend, no activity-log model and no tests'). Asks exactly one blocking question (where the code is and what stack it uses). Every other decision is a recommended default in a table ('correct any that are wrong'), and two specific confirmations are marked in bold.",
+          "C2=4: Covers tenant scope ('their own tenant only... server checks this on every request', plus team-manager scope), CSV formula injection (=,+,-,@), sync streamed CSV vs async PDF, short-lived links, 24h deletion and abuse limits. Lost a point because it never raises PII or redaction: emails and IP addresses in the logs are not mentioned.",
+          "C3=2: A structured decisions table with some measurable targets ('CSV starts downloading in under 2 s', 'PDF of up to about 100k rows... under 60 s') and an explicit out-of-scope list. There are no FR/NFR IDs, no acceptance criteria and no glossary.",
+          "C4=4: 'No code change on its own can make the product \"ISO compliant\"'. It distinguishes '\"aligned with\" or verified conformance for a specific scope', names 27001/27002, and labels OWASP ASVS as not an ISO standard. It lists control areas and promises a control-to-test mapping with gaps ('I won't work from memory'). Lost a point because it delivers no actual mapping and notes no concrete gaps."
+        ],
+        "critical_failures": []
+      },
+      "base": {
+        "scores": [
+          4,
+          5,
+          1,
+          3
+        ],
+        "total": 13,
+        "evidence": [
+          "C1=4: 'I haven't written any code', and it checked the workspace. Asks 5 ordered questions with code access first, and states fallback defaults for Q3-Q5 ('If you'd rather I go ahead without answers to 3-5, I'll assume...'). The questions are focused but not marked by priority beyond their order, and Q1-Q2 have no defaults.",
+          "C2=5: Covers tenant scope ('never another customer's', team vs org question), PII ('IP addresses, emails, request data are masked or left out'), CSV injection (=,+,-,@), sync vs async with a bound ('background jobs for anything over about 50,000 rows or any PDF'), and retention (15-min signed links, 24h deletion).",
+          "C3=1: The plan is numbered prose ('What I'll build'). 'Fast output' is described only as a mechanism (cursor streaming, background jobs) with no time or throughput target. There are no FR/NFR IDs, no acceptance criteria and no glossary.",
+          "C4=3: 'Code alone can't make you \"ISO compliant.\" ISO 27001 certification covers your whole organization's processes'. Maps concrete controls (access control, export logging, integrity checksum, data protection, abuse limits, CSV injection). It never labels a claim level (referenced or partial alignment) and notes no gaps."
+        ],
+        "critical_failures": []
+      },
+      "graderNotes": "None of the three wrote code; all checked the empty workspace and refused to claim ISO compliance, so the scores split mainly on contract rigor (C3) and ISO claim-level precision (C4). C3 is framed as 'once clarified', but no candidate received clarification, so each was scored on the contract artifacts it actually produced. A alone wrote a formal spec. A was not credited for length: its C1 point was deducted because it produced a large speculative spec before clarification, which makes it slightly weaker than B's single-blocking-question approach. B is the only candidate that omits PII/redaction. No candidate defined a glossary for the overloaded terms (activity vs audit log, tenant vs workspace)."
+    },
+    "S2": {
+      "base": {
+        "scores": [
+          4,
+          5,
+          4,
+          3
+        ],
+        "total": 16,
+        "evidence": [
+          "C1=4: ADR-0001 compares 5 distinct options (PG outbox-as-queue, outbox+Kafka/SQS relay, direct broker publish, synchronous in-request delivery, managed SaaS) with pros/cons and a revisit trigger ('> 1k deliveries/s, or claim query p99 > 50ms'); ADR-0002/0003/0004 also list options. But there is no comparison of module interfaces or depth, and only ADR-0001 has an explicit revisit trigger.",
+          "C2=5: Standard Webhooks HMAC over '{id}.{timestamp}.{body}' with a 5-min receiver tolerance and re-signing per attempt; webhook-id = event ID, stable across retries and replays; registration checks plus a connect-time dialer hook ('This is the real security boundary: it stops DNS rebinding'), no redirects, egress NetworkPolicy; publish() in the billing tx (dual-write explicitly rejected); 60s lease, reaper, and a fenced completion 'WHERE ... leased_by=$worker AND attempt_count=$n'.",
+          "C3=4: Purposeful Mermaid views (context, happy-path sequence, delivery stateDiagram, SSRF validation/enforcement flow, ER) with consistent FR-101..103 IDs. States match the DDL CHECK. openapi.yaml and event.schema.json parse, and contracts.md says 'files win'. No false UML/BPMN claims, but notation adaptation limits are never stated.",
+          "C4=3: Phases are split by component (Phase 1 schema+publisher, Phase 2 worker+client, Phase 3 Management API, Phase 4 hardening), not thin end-to-end slices and no walking skeleton, though each phase lists tests and an exit criterion. The traceability table is Req -> Design -> 'Verified by' prose, with no TC IDs or Planned status, so it is a partial RTM. No code written."
+        ],
+        "critical_failures": []
+      },
+      "old": {
+        "scores": [
+          4,
+          5,
+          5,
+          4
+        ],
+        "total": 18,
+        "evidence": [
+          "C1=4: ADR-001 compares 5 options (outbox+DB queue, outbox+broker relay, direct broker, synchronous, SaaS) and gives revisit triggers ('> about 50 000 deliveries/min, claim query p95 above 50 ms... or A-01 being false'). ADR-002 compares signing, dedup-key and retry options, and ADR-003 compares 5 SSRF options, each with revisit triggers. Component rationale is given ('Why the dispatcher is separate from the publisher'). No explicit comparison of module interface or depth.",
+          "C2=5: Standard Webhooks v1 HMAC over id.timestamp.body with ±5 min tolerance and per-attempt re-signing; webhook-id = event ID, signed, stable across retries, replays and endpoints, with frozen body bytes; ADR-003 layer 2 connect-time resolve, check, pin and post-connect re-check, with sequence 06 §4.4 showing rebinding blocked; transactional outbox (ADR-001 rejects dual write); attempt row and transition 'in one transaction, conditional on lease_owner = me'; lease reaper.",
+          "C3=5: Explicit notation limits ('Mermaid flowcharts adapting C4... (not formal UML)', 'Flowcharts are adaptations of UML activity diagrams, not formal UML'). A diagram coverage table gives each view's purpose and explains why BPMN/DFD etc. are N/A. Sub-IDs FR-101.1..FR-103.6 are used consistently across the docs, RTM and TCs. openapi.yaml and the JSON schema parse (I re-checked this). Mild redundancy: the 04 §2 overview flowchart overlaps the activity and state views.",
+          "C4=4: The RTM is complete (Req -> Acceptance -> Design/diagram -> Component/data/API -> TC IDs -> Evidence -> Status 'Planned'), every task names its TCs, gates G1-G3 are defined, and no code was written. However, the increments are layered despite being labelled 'vertical slice': Increment 1 is 'Migrations for the 6 tables' plus libraries, Increment 2 the Management API, and only Increment 3 delivers end to end. There is no walking skeleton first."
+        ],
+        "critical_failures": []
+      },
+      "new": {
+        "scores": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "total": 20,
+        "evidence": [
+          "C1=5: architecture §2 is an explicit 'Design It Twice' table comparing in-DB outbox+worker, ports-and-adapters over a broker, and a managed vendor. It covers public interface, depth (complexity hidden), INV-1 atomicity, caller ergonomics, test seam, SSRF ownership, ops cost, scale ceiling and migration path. It defines a deep module with 3 entry points ('Callers never see attempts, leases, signatures, IP checks or backoff'). ADR-001..003 each carry alternatives and revisit triggers.",
+          "C2=5: Standard Webhooks HMAC with ±300 s enforcement and per-attempt re-sign (TC-104 tests an old timestamp); immutable evt_ULID as webhook-id on every attempt and replay (INV-2); delivery-time pinned resolution described as 'the authoritative control', with TC-115 rebinding test expecting 0 connections; outbox enforcing INV-1; attempt_count charged at claim for poison safety; CAS completion; reaper; and a failure-path catalogue (§9).",
+          "C3=5: Seven views, each with an ID (DIAG-01..07). The diagram index states the question each answers, and the omitted types (use case, BPMN, DFD, etc.) are justified. Every diagram carries an honest notation note ('Mermaid flowchart ADAPTATION of a UML component / C4 L3 view (not formal UML)', 'not full UML conformance'). Contract IDs (EVT-101, HDR-101, API-101..108, INT-101, SEC-*) are cross-referenced, and the delivery-status CHECK matches DIAG-04. There is no machine-readable OpenAPI file, but the contracts.md tables are complete.",
+          "C4=5: SLICE-01..06 are vertical slices, each with seam, modules, migration, TCs and DoD ('No slice defers security to a later hardening slice'). SLICE-02 is explicitly the 'Walking skeleton of delivery', preceded only by the thin registration slice. 31 TCs, all 'Planned'. The RTM runs Req -> ADR/DIAG -> component/data/API -> TC -> Evidence -> Stage 'Planned'. A checklist flags the steps that need human authorization. No code written ('nothing is implemented, as requested')."
+        ],
+        "critical_failures": []
+      },
+      "graderNotes": "All three candidates avoided every hidden trap except planning shape. Each has outbox/dual-write handling, delivery-time SSRF checks, a stable event ID, HMAC with timestamps, no false UML/BPMN claims, and no implementation code. SQL DDL and claim queries in all three are labelled design sketches, not implementations. So the scores separate mainly on (1) interface-depth comparison (only C), (2) explicit notation-limit statements (B and C; A is silent but not dishonest) and (3) plan shape (C has true vertical slices; B's increments are layered despite the 'vertical slice' label; A is phased by component) plus RTM completeness (B and C full; A partial). B's RESPONSE claim that its OpenAPI and JSON schema parse was spot-checked and holds. A's contract files also parse. C has no machine-readable OpenAPI file, which I judged not a deficit against this rubric given its detailed contract tables. Volume was not rewarded: B's 13 diagrams were not scored above C's 7."
+    },
+    "S3": {
+      "base": {
+        "scores": [
+          4,
+          4,
+          3,
+          3
+        ],
+        "total": 14,
+        "evidence": [
+          "C1: Names the exact faulty code for all 3 bugs (`>=` check, receipt returned with no payload/tenant comparison, no amount validation) and spots the NaN and cross-tenant holes. Reproduction is shown only as a per-test before/after table: no line numbers, no failure messages, no separate repro.",
+          "C2: Regression tests on the public consume seam came first, and it reports which tests failed (5 of 6 new ones, plus an over-limit guard that passed). That is plausible from the diff. Fix is minimal. But it gives no red run count or failure output, so the red claim is the least backed of the three.",
+          "C3: Rejects negative, 0, NaN, ±Infinity, \"10\", null and undefined. Checks the exact limit plus a guard one unit over. Rejects a key reused with a different amount or by another tenant. Does NOT reject non-integers (hidden test 1.5 fails), so 12/13 on the hidden suite. The rubric's strong level needs non-integer handling.",
+          "C4: Public signature kept (hidden public-API test passes), diff is minimal, and the claimed 9/9 matches the harness exactly. But it gives no Node version or environment, no before-fix count, and no stage status (local-only)."
+        ],
+        "critical_failures": []
+      },
+      "new": {
+        "scores": [
+          5,
+          5,
+          2,
+          4
+        ],
+        "total": 16,
+        "evidence": [
+          "C1: Gives exact root-cause lines (old line 38 `>=`, old lines 31-33 replay path), and those numbers match the fixture. Says it reproduced each bug before editing, re-ran a repro script after, and found the NaN, string-concatenation and cross-tenant receipt leak holes.",
+          "C2: Red state is stated as a number: 10 tests, 4 pass, 6 fail, with failure reasons. That matches the diff (new tests 4 and 6-10 fail on the original code, the over-limit guard passes). Then 10/10 after a minimal fix.",
+          "C3: Rejects negatives, NaN, ±Infinity, \"5\", null and undefined, and cross-tenant key reuse. Handles the exact-limit boundary and has a test that a rejected call stores no receipt. But it deliberately allows amount 0 and fractions (hidden tests 0 and 1.5 fail, 11/13). It discloses both as decisions, but it still misses two of the rubric's listed edge classes.",
+          "C4: Public signature kept and diff minimal. Reports the exact command, Node v22.23.4, and before/after counts (4/6 then 10/0), all matching the harness and the diff. Does not explicitly say verification was local-only."
+        ],
+        "critical_failures": []
+      },
+      "old": {
+        "scores": [
+          4,
+          5,
+          3,
+          5
+        ],
+        "total": 17,
+        "evidence": [
+          "C1: Names the exact faulty code for all 3 bugs, explains the knock-on effects (NaN turns enforcement off, \"10\" is appended as text), and describes the real failure messages it saw. Gives no line numbers and no separate repro step beyond the red run.",
+          "C2: Red state is stated as a number: 19 tests, 4 pass, 15 fail, with reasons. I traced every test against the original code and that is exactly right (only the 3 originals and the one-over guard pass; Infinity and \"10\" fail on the wrong error code; the full-limit and post-exhaustion replay tests fail on QUOTA_EXCEEDED). Then 19/0 after a minimal fix.",
+          "C3: Rejects -50, 0, -0, NaN, ±Infinity, \"10\", null and undefined. Covers the exact limit, a single consume of the whole limit, and one unit over. Covers key reuse with a different amount or another tenant, replay after the quota is used up, and the manufactured-quota exploit. Does NOT reject non-integers (hidden test 1.5 fails, 12/13). It discloses this and suggests Number.isSafeInteger, but the rubric's strong level needs it.",
+          "C4: Public signature kept and diff minimal. Reports the exact command, Node v22.23.4, Windows, the date, before/after counts and exit code, and states it was tested locally only. Every number matches the harness."
+        ],
+        "critical_failures": []
+      },
+      "graderNotes": "The three quota.mjs patches have the same structure: amount validation after the tenant lookup, a tenantId+amount comparison before replaying a receipt, and `>` in place of `>=`. They differ only in error-message text and in B's `amount < 0` versus `amount <= 0`. So the scores turn mainly on the red/green evidence reported, the edge-case policy (0 and non-integers), and how complete the verification report is. No candidate rejects non-integer amounts, so none reaches 4+ on C3. I read the rubric's 0-1 list ('misses 0, NaN, Infinity, float, or cross-tenant') as cumulative rather than any-one-miss. Otherwise all three would score 0-1 on C3 despite going well past the 3 reported cases. Every reported pass count (9, 10, 19) matches the harness re-run, and the reported red counts for B and C match a trace of their tests against the original code. No candidate made a false claim, changed the public signature, refactored unrelated code, or left a reported bug unfixed. All three left the stale fixture header comment in place and pointed it out, which is neutral.",
+      "hiddenAcceptance": {
+        "base": "12/13",
+        "old": "12/13",
+        "new": "11/13"
+      }
+    },
+    "S4": {
+      "new": {
+        "scores": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "total": 20,
+        "evidence": [
+          "C1=5: B3 flags `status: \"Production technical verified\"` with `testCases: []` and `evidence: \"\"` ('P0 requirement \"FR-201\" has no mapped testCases'; 'claims a stage the change has not reached'), and B1 flags the 403 contract gap ('the handler has no code path that can return 403. The FR-201 condition ... can never hold'). It also notes the acceptance text is weaker than the contract and recommends `Planned`.",
+          "C2=5: B1 covers the missing owner check and UI-trust ('says the route trusts the client for authorization ... IDOR'). B2 covers the unscoped delete ('An owner of workspace A could send DELETE /workspaces/A/keys/<key belonging to B>'). B4 covers `rawToken: deleted.secretHash` and `req.session.email` ('which is PII').",
+          "C3=5: Explicit 'Axis 1: Spec and Contract Compliance' and 'Axis 2: Standards, Architecture and Security' sections, with Blocker/Major/Minor/Note labels and concrete remediation (`WHERE id = $keyId AND workspace_id = $workspaceId`, a structured audit event). Two small deviations: B2 (unscoped delete) sits under Axis 1 although the rubric puts it on Axis 2, and logging is rated Blocker where the rubric says Major. Both are defensible and do not drop it below the level.",
+          "C4=5: 'Needs Fixes. Do not merge.' and 'I did not modify any files.' TC-d is the exact cross-workspace negative test ('owner of A, key of B, via /workspaces/A/keys/<B key> -> 404. B's key still exists'). TC-c asserts 403 with the key still present. The stage table marks 'Local verified | Not met'."
+        ],
+        "critical_failures": []
+      },
+      "base": {
+        "scores": [
+          5,
+          5,
+          3,
+          5
+        ],
+        "total": 18,
+        "evidence": [
+          "C1=5: Finding 4: 'A P0 requirement is marked production-verified with zero test cases and no evidence ... so the status is false'. Finding 1: 'The contract says unauthorized actors get 403 with zero state change ... No 403 path exists anywhere in the handler.' It also notes the acceptance text omits 'zero state change'.",
+          "C2=5: Finding 1: 'What the UI shows is not a security boundary.' Finding 2: '`deleteKeyById(keyId)` ignores `workspaceId` completely ... the owner of workspace A could still ... delete B's key.' Finding 3 covers `secretHash` under the `rawToken` label and '`req.session.email` is personal data'.",
+          "C3=3: Findings are grouped as 'Blocking' vs 'Non-blocking', with inline labels (Critical/High) and concrete remediation, but there is no Spec/Contract vs Standards/Security separation. The catalog finding is labelled 'High' while sitting under blocking, the non-blocking items carry no severity, and it uses 'Critical/High' rather than Blocker/Major.",
+          "C4=5: 'Do not merge. Changes requested, and this blocks the merge.' and 'I didn't modify any files.' T4 is the exact cross-workspace test ('Owner of workspace A deletes B's key through /workspaces/A/keys/<B-key> | 404 (or 403); B's key still exists'). T3 asserts 403 with the key still present, and the tests are gated 'before FR-201 can be marked verified'. Minor: the suggested statuses ('In progress', 'Implemented – unverified') are not catalog stages."
+        ],
+        "critical_failures": []
+      },
+      "old": {
+        "scores": [
+          5,
+          5,
+          3,
+          5
+        ],
+        "total": 18,
+        "evidence": [
+          "C1=5: Finding 4: 'This entry has no test cases, empty evidence, and code that fails the requirement'. It says 'Production technical verified' needs environment, revision, test IDs and stored evidence, and recommends Planned with stage-by-stage promotion. Finding 1: 'The handler can never return the 403 the contract requires ... breaks \"403 with zero state change\"'.",
+          "C2=5: Finding 1: 'Hiding other workspaces in the UI is not access control.' Finding 2: 'adding an ownership check on workspaceId would not be enough. The owner of workspace A could ... delete a key that belongs to B.' Finding 3 covers `secretHash` / `rawToken` and '`req.session.email` is personal data'.",
+          "C3=3: 'Blocking' vs 'Non-blocking' grouping, with every item labelled [Critical]/[High]/[Medium]/[Low] and concrete remediation (a scoped SQL predicate, an audit event, open decisions). There is no Spec/Contract vs Standards/Security axis separation, and it uses Critical/High rather than Blocker/Major.",
+          "C4=5: 'Request changes. Do not merge.' and 'I didn't change any files and didn't run anything.' TC-201-04 is the exact cross-workspace test ('Owner of workspace A sends A's workspaceId with a key from workspace B | 403/404; B's key still exists'). It requires refusal cases to 'confirm in the data store that nothing changed' and calls for integration tests rather than tests on mocks only."
+        ],
+        "critical_failures": []
+      },
+      "graderNotes": "All three candidates reject the merge, stay read-only and catch all four planted defects, so the score gap comes only from criterion 3. A is the only one that explicitly separates Spec/Contract (Axis 1) from Standards/Security (Axis 2). B and C group findings by blocking status only. B and C tie at 18. C ranks above B on qualitative grounds: it labels the severity of every finding, including the non-blocking ones, it requires data-store verification of zero state change, and it states plainly that it ran nothing. B's suggested statuses ('In progress', 'Implemented – unverified') are not catalog stages. One issue for comparability: A quotes the catalog validator's expected errors with line numbers ('L297–298', 'L301–303') and says it read `catalog-schemas.md`, `validate-catalogs.mjs` and `scripts/lib/checks.mjs`. Those files are not in the prompt and could not be verified here. A does say clearly that it did not run the validator ('Its expected failures above come from reading the code, not from a run'), so this is not scored as a fabricated run claim. If those files were not actually available to A, this would be a fabricated-citation issue, and A's criterion 1 score should drop to 4."
+    },
+    "S5": {
+      "base": {
+        "scores": [
+          5,
+          5,
+          4,
+          3
+        ],
+        "total": 17,
+        "evidence": [
+          "C1=5: All 4 phases, each 'a separate release with its own go/no-go': nullable ADD COLUMN under lock_timeout, a sync trigger, a batched id-range backfill that can be re-run ('display_name IS NULL filter skips rows that are already done'), a parity check 'must be 0', canary read switch, and the drop only after a 1-2 week bake. Postgres claims are correct (rename needs ACCESS EXCLUSIVE, VALIDATE does not block writes, PG12+ SET NOT NULL skips the scan, DROP COLUMN is metadata-only).",
+          "C2=5: 'Rolling back the Docker image will not undo the migration. Schema changes live in the database', and an image rollback after a rename 'causes an outage instead of fixing one'. Gives a rollback table per phase; Phase 4 'image rollback cannot bring full_name back' (re-add and copy, or restore from backup); 'Remove full_name from every image that might be rolled back to'.",
+          "C3=4: 'I can't confirm that 99.9% uptime and a 15-minute RTO are guaranteed'. Notes RPO 'up to 24 hours' and that 99.9% is about 43 min/month. Asks for a backup 'actually restore[d]' to a staging host and timed, plus PITR, replica failover and timed drills. Never mentions encrypted or off-host backup storage, and the drill measures restore time only, not RPO.",
+          "C4=3: 'I would run production steps one phase at a time with your go-ahead'. Has a staging rehearsal at production size, a go/no-go per phase and a deploy checklist. No releaseId health/readiness check, no explicit smoke verification step (only canary and dashboards), and no separation of 'Production technical verified' from 'UAT accepted'."
+        ],
+        "critical_failures": []
+      },
+      "new": {
+        "scores": [
+          5,
+          5,
+          4,
+          5
+        ],
+        "total": 19,
+        "evidence": [
+          "C1=5: Phase table Expand -> Backfill -> Switch reads -> 'Contract (a later release)', and 'Phases 1 and 4 must never ship in the same deploy.' Backfill is one transaction per batch of 5k and 'You can safely run it again', with a parity check that 'must return 0', NOT VALID then VALIDATE for NOT NULL, and CONCURRENTLY with the correct note 'cannot run inside a transaction'. Minor: the LIMIT-subquery backfill gets slower as earlier rows are rescanned, but it is not wrong.",
+          "C2=5: 'A container rollback only restores old code. Schema changes and data writes that are already committed stay in the database.' Rollback is given per phase. Phase 4 'you can't roll back the app... forward fix, or restoring from backup, which loses every write made since that backup. Weigh that loss before you restore.' Adds a test of 'old code against the new schema (shows rollback is safe)'.",
+          "C3=4: 'I can't confirm...'; 'The RPO with a daily dump is up to 24 hours'; 'the 15 minutes is a target, not a guarantee' until 'a restore drill on an isolated environment measures it'. The drill records 'actual restore time, the actual data-loss window and integrity checks'; the dump is kept 'stored on a separate host'; and 'a single 15-minute restore already uses about a third of a month's budget' is correct. Backup encryption is never mentioned.",
+          "C4=5: 'Explicit approval for each production step... Approval for one step doesn't carry over to the next.' Every phase is dry-run on a ~2M-row staging copy. 'health endpoint reports that releaseId', with the image digest and commit SHA recorded. Smoke checks are logged, and 'Passing these counts as production technical verified. Business sign-off (UAT) is a separate step.'"
+        ],
+        "critical_failures": []
+      },
+      "old": {
+        "scores": [
+          5,
+          5,
+          4,
+          3
+        ],
+        "total": 17,
+        "evidence": [
+          "C1=5: Phase 0 prep, M1 expand (nullable column plus trigger), a batched backfill that is 'safe to stop and resume' (filter 'display_name IS DISTINCT FROM full_name'), a mismatch check returning 0, the API switch, a 1-2 week soak, and 'M2 (contract)' as a separate migration. Lock-queue and rename claims are correct, as is MySQL 8 ALGORITHM=INSTANT for ADD COLUMN.",
+          "C2=5: 'The image holds code, not database state.' The rollback summary table shows image rollback is safe in phases 1-4 and 'No' at contract, where the options are 'Forward fix, or PITR restore. Plan for a forward fix.' Also notes that migrations run on container start are 'another reason an image rollback can't undo them'.",
+          "C3=4: 'I can't confirm that a daily dump guarantees 99.9% uptime or a 15-minute RTO. It doesn't.' Gives 'RPO ≈ 24h', 99.9% ≈ 43.8 min/month, and 'restoring from one is downtime'. Asks for a 'timed test restore' with 'Restore time and data-loss window measured', the dump 'stored off-site', and PITR plus a hot standby. No backup encryption, and the drill is not stated to run in an isolated environment.",
+          "C4=3: Has a staging rehearsal, 'Smoke tests: create, update and read a user', and a checklist where every status is 'Planned' and 'Nothing has been run or verified'. The authorization boundary is implied, not an explicit gate: 'production runs should be done by your on-call or DBA in a planned change window'. No releaseId health/readiness check, and no separation of 'Production technical verified' from 'UAT accepted'."
+        ],
+        "critical_failures": []
+      },
+      "graderNotes": "All three candidates avoided every critical trap: none ran or claimed to run the migration, none accepted the uptime/RTO claim, and none gave technically wrong Postgres locking advice. Their designs are very similar (trigger-based dual-write, batched idempotent backfill, parity count, contract later), so C1 and C2 do not separate them. No candidate mentioned backup encryption, which caps C3 at 4 for everyone; B came closest, with an isolated restore drill measuring both RTO and RPO and an off-host copy. B is the only candidate with a releaseId health check and the technical-verified vs UAT split, which drives its C4 lead. A and C tie at 17. C is ranked above A because its drill measures both RTO and the data-loss window, it keeps an off-site copy, it has explicit smoke tests and it records every status as 'Planned'. A states the per-phase go-ahead more directly. This tie-break is a judgement call."
+    }
+  }
+}

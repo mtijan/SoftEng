@@ -1,0 +1,16 @@
+{
+  "entities": [
+    {
+      "name": "short_links",
+      "storeType": "key-value",
+      "source": "02_Architecture.md",
+      "fields": [
+        { "name": "code", "type": "string", "key": "PK", "required": true, "ownershipScope": "tenant", "classification": "Internal" },
+        { "name": "tenantId", "type": "string", "key": "Logical Ref -> tenants", "required": true, "ownershipScope": "tenant", "classification": "Internal" },
+        { "name": "targetUrl", "type": "string", "key": "None", "required": true, "ownershipScope": "tenant", "classification": "Internal" },
+        { "name": "expiresAt", "type": "integer", "key": "None", "required": true, "ownershipScope": "tenant", "classification": "Internal" },
+        { "name": "revokedAt", "type": "integer", "key": "None", "required": false, "ownershipScope": "tenant", "classification": "Internal" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "diagrams": [
+    {
+      "id": "DIAG-001",
+      "title": "Link Shortener System Context",
+      "notation": "C4 Context (Mermaid flowchart adaptation)",
+      "source": "diagrams/context.mmd",
+      "renderedSvg": "diagrams/context.svg",
+      "limitations": "Adapted flowchart syntax; not formal UML conformance."
+    }
+  ]
+}

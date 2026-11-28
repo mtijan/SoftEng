@@ -1,0 +1,690 @@
+{
+  "generatedAt": "2026-11-28T14:44:58.667Z",
+  "benchmarkVersion": "2.4.0",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "nodeVersion": "v22.23.4",
+    "externalDependencies": 0
+  },
+  "dimensionCount": 14,
+  "rubricStandings": [
+    {
+      "id": "se-skills-v2",
+      "name": "SE Skills v2.4 (This Repo)",
+      "repo": "local://Skill-Builder",
+      "weightedScore100": 97.5,
+      "averageOutOf5": 4.86
+    },
+    {
+      "id": "obra-superpowers",
+      "name": "obra/superpowers",
+      "repo": "https://github.com/obra/superpowers",
+      "weightedScore100": 78.9,
+      "averageOutOf5": 3.96
+    },
+    {
+      "id": "bmad-method",
+      "name": "bmad-code-org/BMAD-METHOD",
+      "repo": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "weightedScore100": 77.6,
+      "averageOutOf5": 3.86
+    },
+    {
+      "id": "mattpocock-skills",
+      "name": "mattpocock/skills",
+      "repo": "https://github.com/mattpocock/skills",
+      "weightedScore100": 77.4,
+      "averageOutOf5": 3.86
+    },
+    {
+      "id": "garrytan-gstack",
+      "name": "garrytan/gstack",
+      "repo": "https://github.com/garrytan/gstack",
+      "weightedScore100": 77.1,
+      "averageOutOf5": 3.86
+    },
+    {
+      "id": "compound-engineering",
+      "name": "EveryInc/compound-engineering-plugin",
+      "repo": "https://github.com/EveryInc/compound-engineering-plugin",
+      "weightedScore100": 73.1,
+      "averageOutOf5": 3.68
+    },
+    {
+      "id": "github-spec-kit",
+      "name": "github/spec-kit",
+      "repo": "https://github.com/github/spec-kit",
+      "weightedScore100": 69.6,
+      "averageOutOf5": 3.46
+    },
+    {
+      "id": "trailofbits-skills",
+      "name": "trailofbits/skills",
+      "repo": "https://github.com/trailofbits/skills",
+      "weightedScore100": 63.7,
+      "averageOutOf5": 3.18
+    }
+  ],
+  "dimensionDeltasVsBestPeer": [
+    {
+      "dimensionId": "requirements_alignment",
+      "label": "Requirements, Ambiguity Resolution & Brownfield Deltas",
+      "weight": 8,
+      "seSkillsV2": 5,
+      "bestPeerId": "mattpocock-skills",
+      "bestPeerScore": 5,
+      "deltaVsBestPeer": 0
+    },
+    {
+      "dimensionId": "architecture_modeling",
+      "label": "Architecture, Interface Depth & Diagram Modeling",
+      "weight": 8,
+      "seSkillsV2": 5,
+      "bestPeerId": "mattpocock-skills",
+      "bestPeerScore": 4.5,
+      "deltaVsBestPeer": 0.5
+    },
+    {
+      "dimensionId": "security_hardening_rls_ratelimit",
+      "label": "Security Hardening (Database RLS, Rate Limiting & AppSec)",
+      "weight": 8,
+      "seSkillsV2": 5,
+      "bestPeerId": "trailofbits-skills",
+      "bestPeerScore": 5,
+      "deltaVsBestPeer": 0
+    },
+    {
+      "dimensionId": "traceability_standards",
+      "label": "Traceability, ISO Tailoring & Audit Discipline",
+      "weight": 8,
+      "seSkillsV2": 5,
+      "bestPeerId": "bmad-method",
+      "bestPeerScore": 4,
+      "deltaVsBestPeer": 1
+    },
+    {
+      "dimensionId": "execution_tdd",
+      "label": "Execution Discipline (TDD, Vertical Slicing & Tickets)",
+      "weight": 8,
+      "seSkillsV2": 5,
+      "bestPeerId": "obra-superpowers",
+      "bestPeerScore": 5,
+      "deltaVsBestPeer": 0
+    },
+    {
+      "dimensionId": "debugging_rigor",
+      "label": "Systematic Debugging & Root-Cause Rigor",
+      "weight": 7,
+      "seSkillsV2": 5,
+      "bestPeerId": "obra-superpowers",
+      "bestPeerScore": 5,
+      "deltaVsBestPeer": 0
+    },
+    {
+      "dimensionId": "review_verification",
+      "label": "Code Review & Honest Verification Gates",
+      "weight": 8,
+      "seSkillsV2": 5,
+      "bestPeerId": "obra-superpowers",
+      "bestPeerScore": 5,
+      "deltaVsBestPeer": 0
+    },
+    {
+      "dimensionId": "exploratory_app_qa",
+      "label": "Exploratory App QA & Operational Quality (A11y, Perf, CVE, Telemetry)",
+      "weight": 7,
+      "seSkillsV2": 4.5,
+      "bestPeerId": "garrytan-gstack",
+      "bestPeerScore": 5,
+      "deltaVsBestPeer": -0.5
+    },
+    {
+      "dimensionId": "release_ops_migrations",
+      "label": "Release Readiness, Zero-Downtime Migrations & Recovery Ops",
+      "weight": 7,
+      "seSkillsV2": 5,
+      "bestPeerId": "garrytan-gstack",
+      "bestPeerScore": 4,
+      "deltaVsBestPeer": 1
+    },
+    {
+      "dimensionId": "drift_docs_tooling",
+      "label": "Automated Drift Detection, End-to-End Example & Docs Tooling",
+      "weight": 7,
+      "seSkillsV2": 5,
+      "bestPeerId": "github-spec-kit",
+      "bestPeerScore": 4.5,
+      "deltaVsBestPeer": 0.5
+    },
+    {
+      "dimensionId": "git_worktrees_parallel",
+      "label": "Git Worktree Isolation & Parallel Subagent Orchestration",
+      "weight": 6,
+      "seSkillsV2": 4.5,
+      "bestPeerId": "obra-superpowers",
+      "bestPeerScore": 5,
+      "deltaVsBestPeer": -0.5
+    },
+    {
+      "dimensionId": "compound_learning",
+      "label": "Institutional Learning & Compound Feedback Loop",
+      "weight": 6,
+      "seSkillsV2": 4.5,
+      "bestPeerId": "compound-engineering",
+      "bestPeerScore": 5,
+      "deltaVsBestPeer": -0.5
+    },
+    {
+      "dimensionId": "hooks_meta_testing",
+      "label": "Rules Wiring, Routing Eval & Meta-Skill Testing",
+      "weight": 6,
+      "seSkillsV2": 4.5,
+      "bestPeerId": "obra-superpowers",
+      "bestPeerScore": 5,
+      "deltaVsBestPeer": -0.5
+    },
+    {
+      "dimensionId": "context_efficiency_portability",
+      "label": "Context Efficiency, Zero-Dep Portability & Offline Readiness",
+      "weight": 6,
+      "seSkillsV2": 5,
+      "bestPeerId": "obra-superpowers",
+      "bestPeerScore": 4.5,
+      "deltaVsBestPeer": 0.5
+    }
+  ],
+  "contextFootprint": {
+    "tokenHeuristic": "bytes / 4 (approximate English Markdown estimate)",
+    "skillCount": 17,
+    "avgSkillLines": 60.9,
+    "avgSkillTokens": 1360,
+    "alwaysLoadedFrontmatterTokens": 1679,
+    "totalSkillBodyTokens": 23127,
+    "totalReferenceTokens": 20905,
+    "progressiveDisclosureOffloadPct": 47.5,
+    "singleSkillActivationSavingPct": 93.1,
+    "skills": [
+      {
+        "name": "agent-handoff",
+        "skillLines": 48,
+        "skillWords": 487,
+        "skillBytes": 3560,
+        "estSkillTokens": 890,
+        "estFrontmatterTokens": 83,
+        "refFiles": 1,
+        "refWords": 368,
+        "refBytes": 2630,
+        "estRefTokens": 658
+      },
+      {
+        "name": "api-and-interface-design",
+        "skillLines": 57,
+        "skillWords": 838,
+        "skillBytes": 6434,
+        "estSkillTokens": 1609,
+        "estFrontmatterTokens": 104,
+        "refFiles": 1,
+        "refWords": 1344,
+        "refBytes": 9552,
+        "estRefTokens": 2388
+      },
+      {
+        "name": "compound-learnings",
+        "skillLines": 56,
+        "skillWords": 541,
+        "skillBytes": 3976,
+        "estSkillTokens": 994,
+        "estFrontmatterTokens": 97,
+        "refFiles": 1,
+        "refWords": 352,
+        "refBytes": 2508,
+        "estRefTokens": 627
+      },
+      {
+        "name": "design-architecture",
+        "skillLines": 69,
+        "skillWords": 938,
+        "skillBytes": 7348,
+        "estSkillTokens": 1837,
+        "estFrontmatterTokens": 97,
+        "refFiles": 2,
+        "refWords": 1743,
+        "refBytes": 10953,
+        "estRefTokens": 2739
+      },
+      {
+        "name": "diagnose-bug",
+        "skillLines": 64,
+        "skillWords": 836,
+        "skillBytes": 5659,
+        "estSkillTokens": 1415,
+        "estFrontmatterTokens": 86,
+        "refFiles": 0,
+        "refWords": 0,
+        "refBytes": 0,
+        "estRefTokens": 0
+      },
+      {
+        "name": "docs-portal-and-drift",
+        "skillLines": 72,
+        "skillWords": 735,
+        "skillBytes": 5825,
+        "estSkillTokens": 1457,
+        "estFrontmatterTokens": 94,
+        "refFiles": 1,
+        "refWords": 533,
+        "refBytes": 4514,
+        "estRefTokens": 1129
+      },
+      {
+        "name": "domain-and-spec",
+        "skillLines": 65,
+        "skillWords": 729,
+        "skillBytes": 5679,
+        "estSkillTokens": 1420,
+        "estFrontmatterTokens": 115,
+        "refFiles": 3,
+        "refWords": 1865,
+        "refBytes": 12583,
+        "estRefTokens": 3146
+      },
+      {
+        "name": "exploratory-qa",
+        "skillLines": 57,
+        "skillWords": 604,
+        "skillBytes": 4710,
+        "estSkillTokens": 1178,
+        "estFrontmatterTokens": 110,
+        "refFiles": 2,
+        "refWords": 1007,
+        "refBytes": 7425,
+        "estRefTokens": 1857
+      },
+      {
+        "name": "git-worktree-and-slices",
+        "skillLines": 73,
+        "skillWords": 682,
+        "skillBytes": 5040,
+        "estSkillTokens": 1260,
+        "estFrontmatterTokens": 101,
+        "refFiles": 1,
+        "refWords": 364,
+        "refBytes": 2383,
+        "estRefTokens": 596
+      },
+      {
+        "name": "grill-requirements",
+        "skillLines": 68,
+        "skillWords": 973,
+        "skillBytes": 7158,
+        "estSkillTokens": 1790,
+        "estFrontmatterTokens": 107,
+        "refFiles": 1,
+        "refWords": 762,
+        "refBytes": 6048,
+        "estRefTokens": 1512
+      },
+      {
+        "name": "improve-architecture",
+        "skillLines": 58,
+        "skillWords": 685,
+        "skillBytes": 5129,
+        "estSkillTokens": 1283,
+        "estFrontmatterTokens": 99,
+        "refFiles": 0,
+        "refWords": 0,
+        "refBytes": 0,
+        "estRefTokens": 0
+      },
+      {
+        "name": "release-and-ops",
+        "skillLines": 55,
+        "skillWords": 648,
+        "skillBytes": 4884,
+        "estSkillTokens": 1221,
+        "estFrontmatterTokens": 111,
+        "refFiles": 1,
+        "refWords": 459,
+        "refBytes": 3005,
+        "estRefTokens": 752
+      },
+      {
+        "name": "review-and-verify",
+        "skillLines": 72,
+        "skillWords": 865,
+        "skillBytes": 6335,
+        "estSkillTokens": 1584,
+        "estFrontmatterTokens": 86,
+        "refFiles": 1,
+        "refWords": 605,
+        "refBytes": 4239,
+        "estRefTokens": 1060
+      },
+      {
+        "name": "security-hardening",
+        "skillLines": 54,
+        "skillWords": 698,
+        "skillBytes": 5576,
+        "estSkillTokens": 1394,
+        "estFrontmatterTokens": 124,
+        "refFiles": 2,
+        "refWords": 1336,
+        "refBytes": 9420,
+        "estRefTokens": 2355
+      },
+      {
+        "name": "spec-to-plan",
+        "skillLines": 58,
+        "skillWords": 618,
+        "skillBytes": 4586,
+        "estSkillTokens": 1147,
+        "estFrontmatterTokens": 84,
+        "refFiles": 1,
+        "refWords": 776,
+        "refBytes": 4834,
+        "estRefTokens": 1209
+      },
+      {
+        "name": "tdd-implement",
+        "skillLines": 55,
+        "skillWords": 851,
+        "skillBytes": 6118,
+        "estSkillTokens": 1530,
+        "estFrontmatterTokens": 83,
+        "refFiles": 0,
+        "refWords": 0,
+        "refBytes": 0,
+        "estRefTokens": 0
+      },
+      {
+        "name": "write-and-eval-skill",
+        "skillLines": 54,
+        "skillWords": 578,
+        "skillBytes": 4470,
+        "estSkillTokens": 1118,
+        "estFrontmatterTokens": 98,
+        "refFiles": 1,
+        "refWords": 499,
+        "refBytes": 3506,
+        "estRefTokens": 877
+      }
+    ]
+  },
+  "operationalLatencyMs": {
+    "validateSkills": {
+      "runs": 3,
+      "minMs": 1595.37,
+      "medianMs": 1738.16,
+      "maxMs": 1747.97
+    },
+    "scaffoldMinimal": {
+      "runs": 3,
+      "minMs": 87.51,
+      "medianMs": 89.46,
+      "maxMs": 99.34
+    },
+    "scaffoldFull18Docs": {
+      "runs": 3,
+      "minMs": 106.05,
+      "medianMs": 113.88,
+      "maxMs": 120.75
+    },
+    "validateCatalogsStrict": {
+      "runs": 3,
+      "minMs": 111.37,
+      "medianMs": 111.89,
+      "maxMs": 112.71
+    },
+    "buildOfflinePortal18Pages": {
+      "runs": 3,
+      "minMs": 122.65,
+      "medianMs": 124.89,
+      "maxMs": 134.76
+    },
+    "checkPortalStrict18Pages": {
+      "runs": 3,
+      "minMs": 144.92,
+      "medianMs": 145.43,
+      "maxMs": 150.38
+    },
+    "installAllSkillsWithBootstrap": {
+      "runs": 3,
+      "minMs": 324.1,
+      "medianMs": 325.24,
+      "maxMs": 329.38
+    },
+    "worktreeCreateStatusClean": {
+      "runs": 3,
+      "minMs": 632.77,
+      "medianMs": 653.22,
+      "maxMs": 682.18
+    }
+  },
+  "driftAndPortalFaultInjection": {
+    "totalCases": 25,
+    "confusionMatrix": {
+      "tp": 19,
+      "tn": 6,
+      "fp": 0,
+      "fn": 0
+    },
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "details": [
+      {
+        "id": "clean-full",
+        "target": "catalog",
+        "expectFail": false,
+        "actualFail": false,
+        "matchedExpectedReason": true,
+        "outcome": "TN"
+      },
+      {
+        "id": "clean-minimal",
+        "target": "catalog",
+        "expectFail": false,
+        "actualFail": false,
+        "matchedExpectedReason": true,
+        "outcome": "TN"
+      },
+      {
+        "id": "fault-p0-missing-acceptance",
+        "target": "catalog",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "fault-p0-missing-testcases",
+        "target": "catalog",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "fault-tc-missing-in-test-plan",
+        "target": "catalog",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "fault-tc-missing-in-rtm",
+        "target": "catalog",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "fault-unverified-production-claim",
+        "target": "catalog",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "fault-api-unknown-requirement",
+        "target": "catalog",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "fault-broken-relative-link",
+        "target": "catalog",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "fault-missing-diagram-embed",
+        "target": "catalog",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "fault-svg-embedded-script",
+        "target": "catalog",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "fault-invalid-data-classification",
+        "target": "catalog",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "fault-tc-only-in-html-comment",
+        "target": "catalog",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "fault-tc-only-in-prose",
+        "target": "catalog",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "fault-id-substring-false-match",
+        "target": "catalog",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "fault-free-text-evidence",
+        "target": "catalog",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "fault-svg-event-handler-remote-image",
+        "target": "catalog",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "clean-resolvable-evidence",
+        "target": "catalog",
+        "expectFail": false,
+        "actualFail": false,
+        "matchedExpectedReason": true,
+        "outcome": "TN"
+      },
+      {
+        "id": "clean-svg-with-external-hyperlink",
+        "target": "catalog",
+        "expectFail": false,
+        "actualFail": false,
+        "matchedExpectedReason": true,
+        "outcome": "TN"
+      },
+      {
+        "id": "clean-portal-full",
+        "target": "portal",
+        "expectFail": false,
+        "actualFail": false,
+        "matchedExpectedReason": true,
+        "outcome": "TN"
+      },
+      {
+        "id": "fault-portal-external-cdn",
+        "target": "portal",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "fault-portal-broken-link",
+        "target": "portal",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "fault-portal-protocol-relative-and-css-import",
+        "target": "portal",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "fault-portal-javascript-url",
+        "target": "portal",
+        "expectFail": true,
+        "actualFail": true,
+        "matchedExpectedReason": true,
+        "outcome": "TP"
+      },
+      {
+        "id": "clean-portal-external-hyperlink",
+        "target": "portal",
+        "expectFail": false,
+        "actualFail": false,
+        "matchedExpectedReason": true,
+        "outcome": "TN"
+      }
+    ]
+  },
+  "empiricalFixtureSanity": {
+    "S3": {
+      "passed": true,
+      "durationMs": 177.53,
+      "fixturePath": "benchmarks/scenarios/fixtures/quota-service/quota.test.mjs"
+    },
+    "S7": {
+      "passed": true,
+      "durationMs": 183.53,
+      "fixturePath": "benchmarks/scenarios/fixtures/task-service/tasks.test.mjs"
+    }
+  }
+}

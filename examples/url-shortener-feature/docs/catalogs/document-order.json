@@ -1,0 +1,15 @@
+{
+  "projectTitle": "Expiring Link Shortener (Example Feature)",
+  "version": "1.0.0",
+  "groups": [
+    { "id": "overview", "label": "Overview" },
+    { "id": "engineering", "label": "Engineering" }
+  ],
+  "documents": [
+    { "id": "00_README", "slug": "index", "title": "Documentation Index", "file": "00_README.md", "group": "overview" },
+    { "id": "01_Spec", "slug": "01-spec", "title": "Specification & Glossary", "file": "01_Spec.md", "group": "engineering" },
+    { "id": "02_Architecture", "slug": "02-architecture", "title": "Architecture, Data & API", "file": "02_Architecture.md", "group": "engineering" },
+    { "id": "03_Plan_RTM", "slug": "03-plan-rtm", "title": "Slices, Test Plan & RTM", "file": "03_Plan_RTM.md", "group": "engineering" },
+    { "id": "04_Verification", "slug": "04-verification", "title": "Verification & Evidence", "file": "04_Verification.md", "group": "engineering" }
+  ]
+}

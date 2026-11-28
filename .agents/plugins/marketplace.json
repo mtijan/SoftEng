@@ -1,0 +1,17 @@
+{
+  "name": "softwareskill-local",
+  "plugins": [
+    {
+      "name": "softwareskill",
+      "source": {
+        "source": "local",
+        "path": "./se-skills-bundle"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    }
+  ]
+}

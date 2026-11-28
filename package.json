@@ -1,0 +1,20 @@
+{
+  "name": "software-engineering-skills-v2",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Modular software engineering agent skills combining composable TDD/grilling/QA/AppSec discipline with traceable contracts, 32-diagram modeling, ISO tailoring, JSON drift validation, routing evals, and offline HTML/SVG docs portals.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "list": "node scripts/install-skills.mjs --list",
+    "validate": "node scripts/validate-skills.mjs",
+    "test": "node scripts/test-suite.mjs",
+    "eval:routing": "node benchmarks/routing-eval/run-routing-eval.mjs --strict",
+    "benchmark": "node benchmarks/run-benchmark.mjs",
+    "package:bundle": "node scripts/install-skills.mjs --target custom --dest ./se-skills-bundle/skills --with-bootstrap --no-backup --force",
+    "install:antigravity": "node scripts/install-skills.mjs --target antigravity-global",
+    "install:workspace": "node scripts/install-skills.mjs --target workspace"
+  }
+}

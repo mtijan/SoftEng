@@ -1,0 +1,292 @@
+{
+  "benchmarkVersion": "2.4.0",
+  "evaluationDate": "2026-11-28",
+  "scale": {
+    "min": 0,
+    "max": 5,
+    "levels": {
+      "0": "Absent",
+      "1": "Mentioned loosely without actionable workflow",
+      "2": "Partial coverage with significant manual gaps",
+      "3": "Functional baseline with moderate friction or missing guardrails",
+      "4": "Strong structured workflow covering most engineering edge cases",
+      "5": "Best-in-class, disciplined, reproducible, and verified pattern"
+    }
+  },
+  "competitors": [
+    {
+      "id": "se-skills-v2",
+      "name": "SE Skills v2.4 (This Repo)",
+      "repo": "local://Skill-Builder",
+      "primaryPhilosophy": "Full-SDLC 17-skill pipeline (grilling, specs/delta/ISO, architecture/32 diagrams, API & interface contracts, RLS & rate-limit security hardening, slices/tickets/STATE, worktrees/TDD, review, exploratory QA, release/ops, compound learning) + zero-dep drift, routing eval & offline portal tooling"
+    },
+    {
+      "id": "obra-superpowers",
+      "name": "obra/superpowers",
+      "repo": "https://github.com/obra/superpowers",
+      "primaryPhilosophy": "Gated execution workflow with auto-triggering hooks, git worktrees, TDD, and subagent-driven development"
+    },
+    {
+      "id": "mattpocock-skills",
+      "name": "mattpocock/skills",
+      "repo": "https://github.com/mattpocock/skills",
+      "primaryPhilosophy": "Composable senior-engineer ergonomics: Socratic grilling, deep modules, ticket graphs, TDD, two-axis review"
+    },
+    {
+      "id": "garrytan-gstack",
+      "name": "garrytan/gstack",
+      "repo": "https://github.com/garrytan/gstack",
+      "primaryPhilosophy": "Role-based virtual engineering team slash commands (/office-hours, /review, /qa live browser testing, /ship)"
+    },
+    {
+      "id": "bmad-method",
+      "name": "bmad-code-org/BMAD-METHOD",
+      "repo": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "primaryPhilosophy": "Multi-persona Agile AI team orchestration (Analyst, PM, Architect, Scrum Master, Dev, Adversarial QA)"
+    },
+    {
+      "id": "compound-engineering",
+      "name": "EveryInc/compound-engineering-plugin",
+      "repo": "https://github.com/EveryInc/compound-engineering-plugin",
+      "primaryPhilosophy": "Institutional learning loop compounding every completed task and bug fix into persistent repo rules"
+    },
+    {
+      "id": "github-spec-kit",
+      "name": "github/spec-kit",
+      "repo": "https://github.com/github/spec-kit",
+      "primaryPhilosophy": "Spec-Driven Development (SDD) CLI pipeline treating formal specifications as the primary source of truth"
+    },
+    {
+      "id": "trailofbits-skills",
+      "name": "trailofbits/skills",
+      "repo": "https://github.com/trailofbits/skills",
+      "primaryPhilosophy": "Security-specialist vetted skills for deep vulnerability auditing, secure coding, and CI/supply-chain security"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "requirements_alignment",
+      "label": "Requirements, Ambiguity Resolution & Brownfield Deltas",
+      "weight": 8,
+      "scores": {
+        "se-skills-v2": 5.0,
+        "obra-superpowers": 4.0,
+        "mattpocock-skills": 5.0,
+        "garrytan-gstack": 4.5,
+        "bmad-method": 5.0,
+        "compound-engineering": 3.5,
+        "github-spec-kit": 5.0,
+        "trailofbits-skills": 2.0
+      },
+      "notes": "SE Skills v2.4 combines Socratic grilling + Risk Sweep Gate, GLOSSARY.md, atomic FR/NFR IDs, and brownfield delta-specs."
+    },
+    {
+      "id": "architecture_modeling",
+      "label": "Architecture, Interface Depth & Diagram Modeling",
+      "weight": 8,
+      "scores": {
+        "se-skills-v2": 5.0,
+        "obra-superpowers": 3.5,
+        "mattpocock-skills": 4.5,
+        "garrytan-gstack": 4.0,
+        "bmad-method": 4.5,
+        "compound-engineering": 3.5,
+        "github-spec-kit": 4.0,
+        "trailofbits-skills": 2.5
+      },
+      "notes": "Combines Ousterhout deep modules, Design It Twice, ADRs, data/API/security contracts, and a 32-diagram catalogue with honest notation-limit rules."
+    },
+    {
+      "id": "security_hardening_rls_ratelimit",
+      "label": "Security Hardening (Database RLS, Rate Limiting & AppSec)",
+      "weight": 8,
+      "scores": {
+        "se-skills-v2": 5.0,
+        "obra-superpowers": 3.0,
+        "mattpocock-skills": 3.0,
+        "garrytan-gstack": 3.5,
+        "bmad-method": 3.0,
+        "compound-engineering": 3.0,
+        "github-spec-kit": 2.5,
+        "trailofbits-skills": 5.0
+      },
+      "notes": "SE Skills v2.4 security-hardening covers database RLS/FORCE RLS/SET LOCAL pool safety, NoSQL scope, layered rate limiting & proxy-spoof defense, OWASP ASVS/STRIDE, and negative security tests; Trail of Bits matches at 5.0 for deep vulnerability/supply-chain auditing."
+    },
+    {
+      "id": "traceability_standards",
+      "label": "Traceability, ISO Tailoring & Audit Discipline",
+      "weight": 8,
+      "scores": {
+        "se-skills-v2": 5.0,
+        "obra-superpowers": 3.5,
+        "mattpocock-skills": 3.0,
+        "garrytan-gstack": 2.5,
+        "bmad-method": 4.0,
+        "compound-engineering": 3.0,
+        "github-spec-kit": 4.0,
+        "trailofbits-skills": 3.0
+      },
+      "notes": "Uniquely provides 18 candidate ISO standards with 4 claim levels (Referenced -> Certified), RTM, assignable tickets, STATE.md, and stage-separated evidence."
+    },
+    {
+      "id": "execution_tdd",
+      "label": "Execution Discipline (TDD, Vertical Slicing & Tickets)",
+      "weight": 8,
+      "scores": {
+        "se-skills-v2": 5.0,
+        "obra-superpowers": 5.0,
+        "mattpocock-skills": 5.0,
+        "garrytan-gstack": 4.0,
+        "bmad-method": 4.0,
+        "compound-engineering": 4.0,
+        "github-spec-kit": 3.5,
+        "trailofbits-skills": 2.5
+      },
+      "notes": "Pairs vertical slicing, assignable tickets + STATE.md, strict Red-Green-Refactor on public seams, and isolated worktree execution."
+    },
+    {
+      "id": "debugging_rigor",
+      "label": "Systematic Debugging & Root-Cause Rigor",
+      "weight": 7,
+      "scores": {
+        "se-skills-v2": 5.0,
+        "obra-superpowers": 5.0,
+        "mattpocock-skills": 4.5,
+        "garrytan-gstack": 4.0,
+        "bmad-method": 3.5,
+        "compound-engineering": 4.5,
+        "github-spec-kit": 2.5,
+        "trailofbits-skills": 4.0
+      },
+      "notes": "5-gate root-cause + input-class regression sweep + 3-strike architectural escalation + post-fix compounding."
+    },
+    {
+      "id": "review_verification",
+      "label": "Code Review & Honest Verification Gates",
+      "weight": 8,
+      "scores": {
+        "se-skills-v2": 5.0,
+        "obra-superpowers": 5.0,
+        "mattpocock-skills": 4.5,
+        "garrytan-gstack": 4.5,
+        "bmad-method": 4.5,
+        "compound-engineering": 4.5,
+        "github-spec-kit": 3.5,
+        "trailofbits-skills": 4.5
+      },
+      "notes": "Two-axis review (Spec vs Standards/Security), proportional verification matrix, and strict prohibition on fabricated or recycled evidence."
+    },
+    {
+      "id": "exploratory_app_qa",
+      "label": "Exploratory App QA & Operational Quality (A11y, Perf, CVE, Telemetry)",
+      "weight": 7,
+      "scores": {
+        "se-skills-v2": 4.5,
+        "obra-superpowers": 3.0,
+        "mattpocock-skills": 3.0,
+        "garrytan-gstack": 5.0,
+        "bmad-method": 3.5,
+        "compound-engineering": 3.0,
+        "github-spec-kit": 2.5,
+        "trailofbits-skills": 4.0
+      },
+      "notes": "SE Skills v2.4 adds exploratory-qa across 5 runtime surfaces (report-only default) + concrete a11y, perf, CVE, and telemetry playbooks; gstack retains a slight edge with built-in headless browser driver automation."
+    },
+    {
+      "id": "release_ops_migrations",
+      "label": "Release Readiness, Zero-Downtime Migrations & Recovery Ops",
+      "weight": 7,
+      "scores": {
+        "se-skills-v2": 5.0,
+        "obra-superpowers": 3.0,
+        "mattpocock-skills": 2.5,
+        "garrytan-gstack": 4.0,
+        "bmad-method": 3.5,
+        "compound-engineering": 3.0,
+        "github-spec-kit": 2.5,
+        "trailofbits-skills": 2.5
+      },
+      "notes": "release-and-ops covers expand-and-contract migrations, releaseId/smoke gates, app-rollback vs DB-restore separation, encrypted off-host restore drills (RTO + RPO), and strict live-op authorization."
+    },
+    {
+      "id": "drift_docs_tooling",
+      "label": "Automated Drift Detection, End-to-End Example & Docs Tooling",
+      "weight": 7,
+      "scores": {
+        "se-skills-v2": 5.0,
+        "obra-superpowers": 2.5,
+        "mattpocock-skills": 3.0,
+        "garrytan-gstack": 2.5,
+        "bmad-method": 3.5,
+        "compound-engineering": 3.0,
+        "github-spec-kit": 4.5,
+        "trailofbits-skills": 2.0
+      },
+      "notes": "Zero-dep scaffold, 6-catalog JSON + table-row TC + resolvable-evidence + unsafe-markup validator (25-case fault injection F1=1.00), offline zero-CDN HTML/SVG portal, and runnable end-to-end example."
+    },
+    {
+      "id": "git_worktrees_parallel",
+      "label": "Git Worktree Isolation & Parallel Subagent Orchestration",
+      "weight": 6,
+      "scores": {
+        "se-skills-v2": 4.5,
+        "obra-superpowers": 5.0,
+        "mattpocock-skills": 4.5,
+        "garrytan-gstack": 3.5,
+        "bmad-method": 4.5,
+        "compound-engineering": 3.5,
+        "github-spec-kit": 3.0,
+        "trailofbits-skills": 2.0
+      },
+      "notes": "Provides git-worktree-and-slices + tested worktree-helper.mjs + disjoint subagent dispatch playbook + 4-option branch finishing; superpowers retains a slight native-plugin edge."
+    },
+    {
+      "id": "compound_learning",
+      "label": "Institutional Learning & Compound Feedback Loop",
+      "weight": 6,
+      "scores": {
+        "se-skills-v2": 4.5,
+        "obra-superpowers": 3.5,
+        "mattpocock-skills": 3.5,
+        "garrytan-gstack": 3.5,
+        "bmad-method": 3.0,
+        "compound-engineering": 5.0,
+        "github-spec-kit": 3.0,
+        "trailofbits-skills": 2.5
+      },
+      "notes": "Provides compound-learnings + CONSTITUTION.md + anti-bloat pruning rules; EveryInc plugin retains a slight edge on native slash-command memory automation."
+    },
+    {
+      "id": "hooks_meta_testing",
+      "label": "Rules Wiring, Routing Eval & Meta-Skill Testing",
+      "weight": 6,
+      "scores": {
+        "se-skills-v2": 4.5,
+        "obra-superpowers": 5.0,
+        "mattpocock-skills": 3.5,
+        "garrytan-gstack": 4.0,
+        "bmad-method": 4.0,
+        "compound-engineering": 4.0,
+        "github-spec-kit": 4.0,
+        "trailofbits-skills": 3.5
+      },
+      "notes": "Provides --wire-rules idempotent injection for AGENTS.md/CLAUDE.md/GEMINI.md, 40-prompt routing-eval audit + blind live-harness export, portable lint-skills.mjs, and write-and-eval-skill; superpowers retains a slight edge with pre-packaged native IDE plugins."
+    },
+    {
+      "id": "context_efficiency_portability",
+      "label": "Context Efficiency, Zero-Dep Portability & Offline Readiness",
+      "weight": 6,
+      "scores": {
+        "se-skills-v2": 5.0,
+        "obra-superpowers": 4.5,
+        "mattpocock-skills": 4.5,
+        "garrytan-gstack": 4.5,
+        "bmad-method": 3.5,
+        "compound-engineering": 4.0,
+        "github-spec-kit": 4.0,
+        "trailofbits-skills": 4.5
+      },
+      "notes": "16 lean SKILL.md files (~60 lines avg, >92% single-skill activation savings), zero npm dependencies (Node.js 18+), safe backup-first installer, portable release bundle, and 100% offline zero-CDN portals."
+    }
+  ]
+}

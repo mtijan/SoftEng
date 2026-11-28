@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "softwareskill",
+  "version": "2.4.0",
+  "description": "Software engineering workflows for requirements, architecture, implementation, verification, and release."
+}

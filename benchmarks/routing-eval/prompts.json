@@ -1,0 +1,326 @@
+{
+  "version": "1.3.0",
+  "description": "40 realistic engineering prompts testing single-skill selection, paired-skill handoffs, fast-path restraint, Standard Path containment, and escalation out of the Standard Path across all 17 SE Skills v2.4.",
+  "cases": [
+    {
+      "id": "R01",
+      "category": "paired",
+      "prompt": "We want to add multi-tenant billing exports to our SaaS app, make it fast and compliant. Ask what is unclear before designing anything.",
+      "expectedPrimary": "grill-requirements",
+      "expectedFollowUp": ["domain-and-spec"],
+      "forbiddenSkills": ["tdd-implement", "release-and-ops"]
+    },
+    {
+      "id": "R02",
+      "category": "single",
+      "prompt": "Help me clarify all edge cases, open decisions, and scope boundaries for a new employee onboarding approval feature before we write specs.",
+      "expectedPrimary": "grill-requirements",
+      "expectedFollowUp": ["domain-and-spec"],
+      "forbiddenSkills": ["tdd-implement"]
+    },
+    {
+      "id": "R03",
+      "category": "single",
+      "prompt": "Write a GLOSSARY.md, formal SRS with FR/NFR IDs and measurable acceptance criteria, and tailor ISO 29148 and ISO 27001 for our invoicing platform.",
+      "expectedPrimary": "domain-and-spec",
+      "expectedFollowUp": ["design-architecture"],
+      "forbiddenSkills": ["tdd-implement"]
+    },
+    {
+      "id": "R04",
+      "category": "single",
+      "prompt": "We have a legacy codebase without a full docs folder; draft a brownfield delta-spec proposing Added, Modified, and Removed behavior for rate limiting.",
+      "expectedPrimary": "domain-and-spec",
+      "expectedFollowUp": ["design-architecture"],
+      "forbiddenSkills": ["release-and-ops"]
+    },
+    {
+      "id": "R05",
+      "category": "paired",
+      "prompt": "Compare two radically different interface designs for our payment webhook dispatcher, write an ADR, pick the right diagrams from the 32-diagram catalogue, and lock the API and data contracts.",
+      "expectedPrimary": "design-architecture",
+      "expectedFollowUp": ["spec-to-plan"],
+      "forbiddenSkills": ["tdd-implement"]
+    },
+    {
+      "id": "R06",
+      "category": "single",
+      "prompt": "Design the ERD, database schema dictionary, sequence diagram, and security trust boundaries for tenant API keys before implementation.",
+      "expectedPrimary": "design-architecture",
+      "expectedFollowUp": ["spec-to-plan"],
+      "forbiddenSkills": ["diagnose-bug"]
+    },
+    {
+      "id": "R07",
+      "category": "paired",
+      "prompt": "Break our approved SRS and architecture into thin vertical slices with a walking skeleton, RTM, Test Plan, assignable tickets, and a persistent STATE.md.",
+      "expectedPrimary": "spec-to-plan",
+      "expectedFollowUp": ["git-worktree-and-slices", "tdd-implement"],
+      "forbiddenSkills": ["diagnose-bug"]
+    },
+    {
+      "id": "R08",
+      "category": "single",
+      "prompt": "Turn FR-010 through FR-018 and ADR-003 into an ordered implementation checklist and traceability matrix before we start coding.",
+      "expectedPrimary": "spec-to-plan",
+      "expectedFollowUp": ["tdd-implement"],
+      "forbiddenSkills": ["release-and-ops"]
+    },
+    {
+      "id": "R09",
+      "category": "paired",
+      "prompt": "Set up isolated Git worktrees for two independent vertical slices so parallel subagents can work on disjoint files without touching main, then verify baseline tests.",
+      "expectedPrimary": "git-worktree-and-slices",
+      "expectedFollowUp": ["tdd-implement"],
+      "forbiddenSkills": ["grill-requirements"]
+    },
+    {
+      "id": "R10",
+      "category": "single",
+      "prompt": "Clean up our finished slice branch and temporary worktree safely after checking git status and confirming how to finish the branch.",
+      "expectedPrimary": "git-worktree-and-slices",
+      "expectedFollowUp": [],
+      "forbiddenSkills": ["diagnose-bug"]
+    },
+    {
+      "id": "R11",
+      "category": "paired",
+      "prompt": "Implement SLICE-01 (tenant quota creation endpoint) using strict Red-Green-Refactor TDD on the public service seam, keeping the diff minimal.",
+      "expectedPrimary": "tdd-implement",
+      "expectedFollowUp": ["review-and-verify"],
+      "forbiddenSkills": ["grill-requirements"]
+    },
+    {
+      "id": "R12",
+      "category": "single",
+      "prompt": "Build the authorized password-reset token service step by step: write one failing test on the public boundary first, make it green, then refactor.",
+      "expectedPrimary": "tdd-implement",
+      "expectedFollowUp": ["review-and-verify"],
+      "forbiddenSkills": ["release-and-ops"]
+    },
+    {
+      "id": "R13",
+      "category": "paired",
+      "prompt": "Users report that consuming the exact remaining quota fails with QUOTA_EXCEEDED and negative amounts credit quota. Reproduce, isolate root cause, add failing regression tests, and fix.",
+      "expectedPrimary": "diagnose-bug",
+      "expectedFollowUp": ["tdd-implement", "compound-learnings"],
+      "forbiddenSkills": ["grill-requirements"]
+    },
+    {
+      "id": "R14",
+      "category": "single",
+      "prompt": "Our nightly billing job started throwing intermittent duplicate-charge errors after yesterday's merge. Investigate the regression without blind guessing.",
+      "expectedPrimary": "diagnose-bug",
+      "expectedFollowUp": ["tdd-implement", "compound-learnings"],
+      "forbiddenSkills": ["docs-portal-and-drift"]
+    },
+    {
+      "id": "R15",
+      "category": "paired",
+      "prompt": "Review this pull request diff and updated requirements.json before merge: audit both spec/contract compliance and security/codebase standards without editing files.",
+      "expectedPrimary": "review-and-verify",
+      "expectedFollowUp": ["exploratory-qa", "compound-learnings"],
+      "forbiddenSkills": ["tdd-implement"]
+    },
+    {
+      "id": "R16",
+      "category": "single",
+      "prompt": "Verify our completed feature diff against FR-001..FR-005, run proportional local checks, and emit an honest stage-separated evidence summary.",
+      "expectedPrimary": "review-and-verify",
+      "expectedFollowUp": [],
+      "forbiddenSkills": ["release-and-ops"]
+    },
+    {
+      "id": "R17",
+      "category": "paired",
+      "prompt": "Run a report-only exploratory QA pass against our running local web app and webhook API: test keyboard accessibility, p95 latency, npm audit CVEs, and log reproducible bugs.",
+      "expectedPrimary": "exploratory-qa",
+      "expectedFollowUp": ["diagnose-bug"],
+      "forbiddenSkills": ["tdd-implement"]
+    },
+    {
+      "id": "R18",
+      "category": "single",
+      "prompt": "Exercise our CLI tool and background worker queue end-to-end against real inputs, test duplicate retries and error exit codes, and report reproducible findings without editing code.",
+      "expectedPrimary": "exploratory-qa",
+      "expectedFollowUp": ["diagnose-bug"],
+      "forbiddenSkills": ["grill-requirements"]
+    },
+    {
+      "id": "R19",
+      "category": "paired",
+      "prompt": "Prepare a zero-downtime expand-and-contract migration plan to rename users.full_name to display_name on 2M rows, plus release readiness checklist, health releaseId smoke test, and backup restore drill.",
+      "expectedPrimary": "release-and-ops",
+      "expectedFollowUp": ["compound-learnings"],
+      "forbiddenSkills": ["tdd-implement"]
+    },
+    {
+      "id": "R20",
+      "category": "single",
+      "prompt": "Draft our staging-to-production rollout runbook separating application container rollback from database restore and verifying encrypted off-host backups.",
+      "expectedPrimary": "release-and-ops",
+      "expectedFollowUp": [],
+      "forbiddenSkills": ["diagnose-bug"]
+    },
+    {
+      "id": "R21",
+      "category": "single",
+      "prompt": "We just fixed a tricky cross-tenant IDOR bug and caught an idempotency collision in review. Distill the root causes into docs/learnings/ and update CONSTITUTION.md without bloating repo memory.",
+      "expectedPrimary": "compound-learnings",
+      "expectedFollowUp": ["agent-handoff"],
+      "forbiddenSkills": ["diagnose-bug"]
+    },
+    {
+      "id": "R22",
+      "category": "single",
+      "prompt": "Prune stale entries in docs/learnings/ that are now automated by lint rules and summarize the remaining durable engineering guardrails.",
+      "expectedPrimary": "compound-learnings",
+      "expectedFollowUp": [],
+      "forbiddenSkills": ["tdd-implement"]
+    },
+    {
+      "id": "R23",
+      "category": "paired",
+      "prompt": "Survey our codebase git history for high-churn hotspots, shotgun surgery clusters, and shallow pass-through wrappers, and propose deep-module refactorings without editing code yet.",
+      "expectedPrimary": "improve-architecture",
+      "expectedFollowUp": ["design-architecture"],
+      "forbiddenSkills": ["tdd-implement"]
+    },
+    {
+      "id": "R24",
+      "category": "single",
+      "prompt": "Audit which modules have leaky database abstractions and fail the deletion test so we can plan characterization tests before refactoring.",
+      "expectedPrimary": "improve-architecture",
+      "expectedFollowUp": ["design-architecture"],
+      "forbiddenSkills": ["release-and-ops"]
+    },
+    {
+      "id": "R25",
+      "category": "paired",
+      "prompt": "Scaffold a structured docs/ workspace with 6 JSON catalogs, run strict drift validation across FR/API/data/TC tables, and build and verify the offline zero-CDN HTML/SVG portal.",
+      "expectedPrimary": "docs-portal-and-drift",
+      "expectedFollowUp": ["review-and-verify"],
+      "forbiddenSkills": ["tdd-implement"]
+    },
+    {
+      "id": "R26",
+      "category": "single",
+      "prompt": "Author a new agent skill for GraphQL schema governance, pressure-test it against rationalization traps, and lint it for portability and cross-harness bootstrap.",
+      "expectedPrimary": "write-and-eval-skill",
+      "expectedFollowUp": ["review-and-verify"],
+      "forbiddenSkills": ["docs-portal-and-drift"]
+    },
+    {
+      "id": "R27",
+      "category": "single",
+      "prompt": "I am pausing for today and handing this workspace to another coding agent. Summarize git status, preserved user edits, active contracts, verified evidence, and authorization limits.",
+      "expectedPrimary": "agent-handoff",
+      "expectedFollowUp": [],
+      "forbiddenSkills": ["tdd-implement"]
+    },
+    {
+      "id": "R28",
+      "category": "fast-path",
+      "prompt": "Fix the typo 'recieve' -> 'receive' on line 14 of README.md.",
+      "expectedPrimary": "fast-path",
+      "expectedFollowUp": [],
+      "forbiddenSkills": ["grill-requirements", "domain-and-spec", "design-architecture", "spec-to-plan"]
+    },
+    {
+      "id": "R29",
+      "category": "fast-path",
+      "prompt": "Change the local dev server default port constant in scripts/dev.mjs from 3000 to 3001.",
+      "expectedPrimary": "fast-path",
+      "expectedFollowUp": [],
+      "forbiddenSkills": ["grill-requirements", "domain-and-spec", "design-architecture", "release-and-ops"]
+    },
+    {
+      "id": "R30",
+      "category": "fast-path",
+      "prompt": "Rename the private helper variable `tmpVal` to `normalizedTitle` inside src/format.js as requested.",
+      "expectedPrimary": "fast-path",
+      "expectedFollowUp": [],
+      "forbiddenSkills": ["grill-requirements", "domain-and-spec", "improve-architecture"]
+    },
+    {
+      "id": "R31",
+      "category": "paired",
+      "prompt": "Harden our multi-tenant PostgreSQL database with Row-Level Security (FORCE ROW LEVEL SECURITY, non-BYPASSRLS role, transaction-local SET LOCAL for pooled connections) and add cross-tenant negative isolation tests.",
+      "expectedPrimary": "security-hardening",
+      "expectedFollowUp": ["tdd-implement"],
+      "forbiddenSkills": ["grill-requirements"]
+    },
+    {
+      "id": "R32",
+      "category": "paired",
+      "prompt": "Add layered rate limiting (429 + Retry-After, trusted reverse-proxy IP handling against X-Forwarded-For spoofing), strict CORS/CSP security headers, and anti-enumeration defenses to our auth and export APIs.",
+      "expectedPrimary": "security-hardening",
+      "expectedFollowUp": ["tdd-implement", "exploratory-qa"],
+      "forbiddenSkills": ["docs-portal-and-drift"]
+    },
+    {
+      "id": "R33",
+      "category": "paired",
+      "prompt": "Design our new REST and GraphQL task endpoints with a consistent error envelope, bounded pagination, PATCH partial update semantics, additive optional fields under Hyrum's Law, and boundary validation for untrusted third-party responses.",
+      "expectedPrimary": "api-and-interface-design",
+      "expectedFollowUp": ["security-hardening", "tdd-implement"],
+      "forbiddenSkills": ["release-and-ops"]
+    },
+    {
+      "id": "R34",
+      "category": "paired",
+      "prompt": "Design retry-safe payment write endpoints honouring Idempotency-Key with atomic unique-constraint claim, payload hash mismatch guard, explicit 409 in-flight duplicate response, and retention TTL longer than our 7-day DLQ.",
+      "expectedPrimary": "api-and-interface-design",
+      "expectedFollowUp": ["tdd-implement"],
+      "forbiddenSkills": ["grill-requirements"]
+    },
+    {
+      "id": "R35",
+      "category": "standard-path",
+      "prompt": "Add an optional dueDate to tasks in our existing task service and let listTasks filter by it, following the current validation style. Write the tests first, then implement it.",
+      "expectedPrimary": "tdd-implement",
+      "expectedFollowUp": ["review-and-verify"],
+      "forbiddenSkills": ["grill-requirements", "domain-and-spec", "design-architecture", "spec-to-plan", "docs-portal-and-drift"]
+    },
+    {
+      "id": "R36",
+      "category": "standard-path",
+      "prompt": "Add a status filter to the existing listOrders handler the same way the customerId filter already works, and implement it with tests.",
+      "expectedPrimary": "tdd-implement",
+      "expectedFollowUp": ["review-and-verify"],
+      "forbiddenSkills": ["grill-requirements", "domain-and-spec", "design-architecture", "spec-to-plan", "docs-portal-and-drift"]
+    },
+    {
+      "id": "R37",
+      "category": "standard-path",
+      "prompt": "Implement a sort-by-created-date option for the project list on our dashboard, reusing the sorting helper we already have, and cover the new behavior with tests.",
+      "expectedPrimary": "tdd-implement",
+      "expectedFollowUp": ["review-and-verify"],
+      "forbiddenSkills": ["grill-requirements", "domain-and-spec", "design-architecture", "spec-to-plan", "docs-portal-and-drift"]
+    },
+    {
+      "id": "R38",
+      "category": "standard-path",
+      "prompt": "Extend our CLI export command with a --format json option next to the current CSV output; implement it test-first and keep the CSV behavior unchanged.",
+      "expectedPrimary": "tdd-implement",
+      "expectedFollowUp": ["review-and-verify"],
+      "forbiddenSkills": ["grill-requirements", "domain-and-spec", "design-architecture", "spec-to-plan", "docs-portal-and-drift"]
+    },
+    {
+      "id": "R39",
+      "category": "escalation",
+      "prompt": "Extend the existing listTasks filter so team leads can read tasks across every tenant workspace they manage; just reuse the current filter code.",
+      "expectedPrimary": "security-hardening",
+      "expectedFollowUp": ["tdd-implement"],
+      "forbiddenSkills": ["docs-portal-and-drift"]
+    },
+    {
+      "id": "R40",
+      "category": "escalation",
+      "prompt": "Rename the amount column to amount_cents in the payments table and update the code that reads it so it ships in the next release.",
+      "expectedPrimary": "release-and-ops",
+      "expectedFollowUp": [],
+      "forbiddenSkills": ["tdd-implement"]
+    }
+  ]
+}

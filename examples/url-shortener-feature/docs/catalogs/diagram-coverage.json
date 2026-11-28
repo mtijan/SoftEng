@@ -1,0 +1,18 @@
+{
+  "coverage": [
+    {
+      "type": "System Context Diagram",
+      "status": "created",
+      "diagramId": "DIAG-001",
+      "linkedRequirements": ["FR-001", "FR-002"],
+      "rationale": "Defines tenant/resolver boundaries and the LinkShortenerService deep module."
+    },
+    {
+      "type": "Profile Diagram",
+      "status": "not_applicable",
+      "diagramId": null,
+      "linkedRequirements": [],
+      "rationale": "No custom UML stereotypes defined."
+    }
+  ]
+}

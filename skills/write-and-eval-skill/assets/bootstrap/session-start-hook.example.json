@@ -1,0 +1,16 @@
+{
+  "description": "Optional session-start hook that reminds the agent to route through SKILL_ROUTER.md. Shape follows Claude Code settings.json (hooks.SessionStart[].hooks[] with type=command); other harnesses use different event names and schemas, so adapt before use. Adjust the router path to where --with-bootstrap wrote it.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"console.log('Engineering skills installed: read SKILL_ROUTER.md and load only the skill matching the current task phase.')\""
+          }
+        ]
+      }
+    ]
+  }
+}

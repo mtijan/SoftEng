@@ -1,0 +1,24 @@
+{
+  "endpoints": [
+    {
+      "id": "API-001",
+      "method": "POST",
+      "path": "/api/v1/links",
+      "auth": "Session + TenantScope",
+      "linkedRequirements": ["FR-001", "NFR-001"],
+      "errors": ["400", "401", "409"],
+      "idempotency": "Tenant-scoped Idempotency-Key (409 on payload mismatch)",
+      "source": "02_Architecture.md"
+    },
+    {
+      "id": "API-002",
+      "method": "DELETE",
+      "path": "/api/v1/links/:code",
+      "auth": "Session + Owning TenantScope",
+      "linkedRequirements": ["FR-002", "NFR-001"],
+      "errors": ["401", "403", "404"],
+      "idempotency": "Idempotent repeat revocation",
+      "source": "02_Architecture.md"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+flowchart LR
+  Tenant["Authorized Tenant"] -->|"createLink / revokeLink (Server TenantScope)"| Service["LinkShortenerService"]
+  Guest["Link Resolver"] -->|"resolveLink(code)"| Service
+  Service -->|"Enforced Invariants"| Store[("short_links Store")]
