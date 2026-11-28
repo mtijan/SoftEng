@@ -32,9 +32,9 @@ Rules for performance / NFR tests:
 
 ## 3. Requirements Traceability Matrix (RTM)
 
-| FR/NFR ID | Source / Priority | Acceptance Summary | Design / ADR / Diagram | Component / Data / API | Test IDs (`TC`) | Evidence Location | Stage Status |
+| FR/NFR ID | Use Case / Business Rule / Priority | Acceptance Summary | Design / ADR / Diagram | Component / Data / API | Test IDs (`TC`) | Evidence Location | Stage Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `FR-001` | `PRD §3` / `P0` | `<Testable rule>` | `ADR-001`, `DIAG-003` | `service`, `entity`, `API-001` | `TC-001`, `TC-002` | `TBD` | `Planned` |
+| `FR-001` | `UC-001` / `P0` | `<Testable rule>` | `ADR-001`, `DIAG-003` | `service`, `entity`, `API-001` | `TC-001`, `TC-002` | `TBD` | `Planned` |
 
 Allowed Stage Status values (never conflate):
 - `Planned`

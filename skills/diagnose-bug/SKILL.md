@@ -1,11 +1,10 @@
 ---
 name: diagnose-bug
 description: >-
-  Investigate and fix software defects using a strict, evidence-gated debugging
-  loop (reproduce, verify contract, isolate root cause, write failing
-  regression test, apply minimal fix, verify invariants). Use whenever
-  troubleshooting bugs, failing tests, regressions, or unexpected runtime
-  behavior.
+  Find and fix a defect by evidence instead of guesswork: reproduce it, find the
+  root cause, lock it with a failing regression test, apply the smallest fix,
+  and verify. Use for any bug, failing test, regression, or unexpected runtime
+  behavior, however small.
 ---
 
 # Diagnose Bug

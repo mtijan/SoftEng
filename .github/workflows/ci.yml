@@ -27,6 +27,9 @@ jobs:
       - name: Run end-to-end test suite
         run: npm test
 
+      - name: Check that se-skills-bundle matches skills/
+        run: npm run check:bundle
+
       - name: Run skill-routing static audit
         run: npm run eval:routing
 

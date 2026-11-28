@@ -1,12 +1,11 @@
 ---
 name: release-and-ops
 description: >-
-  Plan and verify safe software releases, backward-compatible schema migrations
-  (expand-and-contract), release readiness checks, health/smoke verification,
-  observability, incident triage, and backup/restore separation. Use before
-  staging/production releases, schema changes, or operational handoffs; never
-  execute production deploys or destructive mutations without explicit user
-  authorization.
+  Plan and verify releases that do not break running traffic or data:
+  backward-compatible migrations (expand and contract), readiness and smoke
+  checks, rollback versus database restore, and tested backups. Use before a
+  staging or production release or a schema change; never deploy or change
+  production without explicit approval.
 ---
 
 # Release and Operations

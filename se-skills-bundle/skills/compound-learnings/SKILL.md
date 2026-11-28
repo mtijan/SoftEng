@@ -1,11 +1,11 @@
 ---
 name: compound-learnings
 description: >-
-  Distill root causes, escaped edge cases, review findings, and architectural
-  gotchas into searchable, low-noise repository memory (docs/learnings/ and
-  durable project rules in CONSTITUTION.md or AGENTS.md) so past mistakes never
-  repeat. Use after resolving non-trivial bugs, completing hard reviews, or
-  finishing complex vertical slices.
+  Record the lesson from a hard bug, review finding, or surprise so it does not
+  happen again: a short note in docs/learnings/ and, when it applies repo-wide,
+  rules in CONSTITUTION.md or AGENTS.md, pruning stale ones. Use after a
+  non-trivial fix, a review that caught a serious defect, or a production
+  surprise.
 ---
 
 # Compound Learnings

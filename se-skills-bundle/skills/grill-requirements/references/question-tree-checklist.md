@@ -18,6 +18,7 @@ Ask **1–2 focused questions per turn** (one cluster at a time) and **always pr
 ## Cluster 2 — Actors, Core Flows, Lifecycle & UI/UX Surface (`03_SRS`, `04_Flows`, `05_UX`)
 
 - **Actors & Authorization Matrix (`03_SRS`):** Who are the distinct roles/actors (for example, Guest, Member, Admin, Approver, System/Job), and what permission boundaries must be enforced server-side?
+- **Use Case Catalog (`02_PRD`, `04_Flows`):** For each actor, which goals must the system let them reach (for example, *Submit Order*, *Approve Refund*, or *Run Nightly Settlement* for a System actor)? Propose a candidate `UC-xxx` list as one global map of actors to goals, and ask the user to confirm, add, or remove entries.
 - **End-to-End Flows & State Lifecycle (`03_SRS`, `04_Flows`):** What is the primary happy path, what are the valid business states of core entities (`draft -> active -> completed/cancelled`), which transitions are forbidden, and can published/completed records be edited, reversed, or archived?
 - **Target Surfaces & UX Standards (`05_UX` — skip if strictly headless/backend):**
   - Which user surfaces are in scope: responsive web (desktop/mobile), PWA, native mobile, admin portal, CLI, or API-only?
@@ -55,3 +56,27 @@ Ask **1–2 focused questions per turn** (one cluster at a time) and **always pr
   - Are any organizational or ISO standards mandatory by contract, selected as engineering references, or not applicable?
 - **Session Authorization Scope:**
   - Where should this session stop for review: after the Decision Brief & formal specifications (`domain-and-spec`), after architecture & API/security contracts (`design-architecture`), or proceed into slice planning (`spec-to-plan`) and TDD implementation (`tdd-implement`)?
+
+---
+
+## Requirements Inventory Check (Before the Decision Brief)
+
+Run this for a new system or a large feature, not for Standard Path or Fast Path work. Go from global to detail and back: global use cases, then system-wide `NFR`s, then each use case's `FR`s and feature-specific `NFR`s, then a global review. With more than about five use cases, discuss individually only the ones with an open decision or a risk, and propose the routine ones together with defaults.
+
+- **Required counts or format:** Does a contract, tender, course, or organization template require a minimum number of use cases or requirements, or a specific document format? If yes, record the rule and its source. If no, do not ask for a target number; the counts come from decomposing the use cases.
+
+**Where each item lives.** Every ID is unique across the whole system (`UC-001`, `FR-001`, `NFR-001`), never restarted per feature, so the traceability matrix stays collision-free:
+
+| Item | Scope | Where it is written |
+| --- | --- | --- |
+| Use case list | Global: one map of all actors to their goals (or one per large bounded context) | `02_PRD` (or the compact spec) |
+| Use case specification | One per user goal: actor, trigger, preconditions, main, alternative, and failure flows, postconditions | `04_Flows` (or the compact spec) |
+| Functional requirement | Per feature or module: grouped under feature headings, each tracing to a `UC` or business rule (`BR`) | `03_SRS` (or the compact spec) |
+| Non-functional requirement | Mostly system-wide, inherited by every feature; feature-specific only where a feature tightens or adds to one, naming the system-wide `NFR` it overrides | `03_SRS`, in two sections |
+
+**Decomposition checks.** These are quality signals, not targets:
+- A use case whose `FR`s serve unrelated goals is probably two use cases.
+- An `FR` that needs "and" to describe two behaviors should be split.
+- An `FR` with no `UC` or `BR` behind it is either scope creep or a missing use case; ask which.
+- A feature-specific `NFR` that contradicts a system-wide one needs an explicit decision, not a silent exception.
+- A use case with no `FR` yet is not specified.

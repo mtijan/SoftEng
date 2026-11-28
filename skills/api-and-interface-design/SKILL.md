@@ -1,11 +1,10 @@
 ---
 name: api-and-interface-design
 description: >-
-  Design stable REST, GraphQL, RPC, and module interfaces applying Hyrum's Law,
-  the One-Version Rule, consistent error envelopes, boundary validation for
-  untrusted third-party responses, pagination, PATCH semantics, input/output
-  separation, and atomic idempotency keys. Use when creating or evolving
-  endpoints, payload shapes, or retry-safe write operations.
+  Design or change API and module interfaces so they stay stable: one error
+  shape, validated inputs and third-party responses, pagination, partial
+  updates, backward-compatible evolution, and retry-safe writes with idempotency
+  keys. Use when adding or changing endpoints, payloads, or retryable writes.
 ---
 
 # API and Interface Design

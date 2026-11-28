@@ -1,10 +1,10 @@
 ---
 name: tdd-implement
 description: >-
-  Implement authorized slices using strict Red-Green-Refactor Test-Driven
-  Development on public module seams while keeping contracts, invariants, and
-  minimal diffs aligned. Use when implementing new features, vertical slices,
-  or behavioral changes after specifications and plans are ready.
+  Implement behavior test-first (red, green, refactor) through public
+  interfaces, with small diffs and the contract kept in sync. Use when building
+  a planned slice, a contained feature with a Mini-Spec, or any behavior change
+  once the requirements are clear.
 ---
 
 # TDD Implement

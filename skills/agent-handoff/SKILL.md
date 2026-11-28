@@ -1,10 +1,10 @@
 ---
 name: agent-handoff
 description: >-
-  Create a concise, verifiable cross-agent handoff brief capturing active
-  contracts, preserved git changes, executed verification evidence, stage
-  statuses, open decisions, and explicit authorization boundaries. Use when
-  pausing work, switching agents/sessions, or packaging skills safely.
+  Write a short, verifiable handoff brief: current git state, contracts in
+  force, checks actually run, open decisions, and what is or is not authorized.
+  Use when pausing work, handing a workspace to another agent or session, or
+  packaging skills to share.
 ---
 
 # Agent Handoff

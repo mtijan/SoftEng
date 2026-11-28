@@ -1,11 +1,11 @@
 ---
 name: improve-architecture
 description: >-
-  Survey a codebase to identify high-churn structural friction, shallow
-  modules, leaky abstractions, and untestable seams, then propose targeted
-  deep-module refactorings backed by git history and characterization tests.
-  Use for periodic architecture health audits or before major feature
-  expansion; stay diagnostic until refactoring is approved.
+  Find where code structure slows the team down: use git history to locate
+  frequently changed, fragile modules, spot leaky abstractions and shallow
+  modules, and propose a few refactors protected by characterization tests. Use
+  for periodic architecture health checks or before a major expansion; report
+  only until a refactor is approved.
 ---
 
 # Improve Architecture

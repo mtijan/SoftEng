@@ -1,10 +1,10 @@
 ---
 name: review-and-verify
 description: >-
-  Audit code and documentation changes across two independent axes (Spec and
-  Contract Compliance vs Codebase Standards, Architecture, and Security), run
-  proportional verification commands, and record honest stage-separated
-  evidence. Use before merging, completing a slice, or certifying local work.
+  Review a pull request or diff on two separate axes, against the spec and
+  against code standards and security, run the checks that match what changed,
+  and report only evidence that was actually produced. Use before merging, when
+  finishing a slice, or when signing off local work.
 ---
 
 # Review and Verify

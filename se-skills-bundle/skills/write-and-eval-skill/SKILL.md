@@ -1,11 +1,10 @@
 ---
 name: write-and-eval-skill
 description: >-
-  Author, refactor, and pressure-test agent skills using TDD-inspired eval
-  cycles (observe baseline failure without skill -> write lean progressive-
-  disclosure SKILL.md -> re-test against rationalization traps -> run static
-  validation). Use when creating new skills, tightening weak skills, or
-  configuring cross-harness bootstrap routers.
+  Write, tighten, and pressure-test agent skills: show the failure without the
+  skill first, write a short SKILL.md that fixes it, retest against
+  shortcut-taking, and lint it. Use when creating or refactoring a skill, or
+  setting up the session router for an agent harness.
 ---
 
 # Write and Evaluate Skill

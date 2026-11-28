@@ -1,6 +1,8 @@
 # Software Engineering Skills v2.4
 
-A modular, agent-agnostic suite of **17 software engineering skills** covering the complete software delivery lifecycle—combining **composable, anti-vibe-coding workflows** (Socratic grilling, Ubiquitous Language & brownfield delta-specs, Deep Modules & Design It Twice, Stable API & Interface Design with Hyrum's Law and Atomic Idempotency, Foundational Security Hardening with Database RLS & Rate Limiting, Vertical Slicing + tickets + `STATE.md`, Git Worktree Isolation & Parallel Slices, Red-Green-Refactor TDD, 5-Gate + 3-Strike Debugging, Two-Axis Review, Exploratory App QA across 5 runtime surfaces + operational quality playbooks, Expand-and-Contract Release & Ops, Institutional Compounding, and Meta-Skill Pressure Testing) with **traceable engineering rigor** (stable `FR`/`NFR`/`ADR`/`TC` IDs, 32-diagram catalogue, 18 ISO candidate standards with strict claim levels, stage-separated evidence, 6-catalog JSON drift validation, and verified zero-CDN offline HTML/SVG documentation portals).
+**17 skills that make a coding agent work like a careful engineer:** clarify the request before building, write testable requirements, test before coding, debug from evidence, review honestly, and never deploy or push without your approval.
+
+The process scales with the task. A typo is just fixed. A contained feature gets a short spec, tests, and a review. A large or risky change goes through the full lifecycle: requirements, architecture, security, planning, implementation, QA, and release. Each skill loads only when its phase comes up, so the agent's context stays small.
 
 Works with **Antigravity**, **Codex**, **Claude Code**, **Cursor**, and any agent supporting `SKILL.md`.
 
@@ -138,7 +140,7 @@ npm run benchmark
 
 - CI workflow: [.github/workflows/ci.yml](./.github/workflows/ci.yml).
 - Routing evaluation (40 prompts covering all 17 skills, the Fast Path, the Standard Path, and escalation out of it): [benchmarks/routing-eval/README.md](./benchmarks/routing-eval/README.md).
-- Benchmark report: [benchmarks/BENCHMARK_REPORT.md](./benchmarks/BENCHMARK_REPORT.md) contains a **self-assessed** 14-dimension capability rubric comparing this suite against 7 popular GitHub repositories (`obra/superpowers`, `mattpocock/skills`, `garrytan/gstack`, `bmad-code-org/BMAD-METHOD`, `EveryInc/compound-engineering-plugin`, `github/spec-kit`, `trailofbits/skills`), measured latency/token/fault-injection metrics, and 7 head-to-head empirical evaluation scenarios (`S1`–`S7`, where `S7` tests the Standard Path and escalation out of it) in [benchmarks/scenarios/SCORING_PROTOCOL.md](./benchmarks/scenarios/SCORING_PROTOCOL.md).
+- Benchmark report: [benchmarks/BENCHMARK_REPORT.md](./benchmarks/BENCHMARK_REPORT.md) contains measured token, latency, and fault-injection metrics, and links 7 head-to-head evaluation scenarios (`S1`–`S7`, where `S7` tests the Standard Path and escalation out of it) in [benchmarks/scenarios/SCORING_PROTOCOL.md](./benchmarks/scenarios/SCORING_PROTOCOL.md). Its appendix holds the author's own scoring of this suite against 7 GitHub skill repositories; that comparison is self-assessed and measures nothing.
 - First blind head-to-head LLM trial (`n = 1` per arm, comparing no skills `78`, previous `software-engineering-workflow` `88`, and v2.2 `90` out of `100`): [benchmarks/results/llm-trials-2026-11-28.md](./benchmarks/results/llm-trials-2026-11-28.md).
 - Ready-to-distribute packaged bundle of all 17 verified skills: [se-skills-bundle/README.md](./se-skills-bundle/README.md) (regenerable via `npm run package:bundle`).
 

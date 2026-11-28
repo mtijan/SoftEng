@@ -10,16 +10,16 @@ This ordering is an organizational pattern, not a mandate to create all 18 separ
 | --- | --- | --- | --- |
 | 00 | `00_README` / Index | Where do I start? | Scope, current status, navigation groups, ordered links |
 | 01 | `01_BRD` | Why is this system needed and for whom? | Problem statement, stakeholders, business goals, scope/out-of-scope, KPIs |
-| 02 | `02_PRD` | What capabilities and experiences are required? | Personas, user stories/use cases, feature priority, release boundaries |
-| 03 | `03_SRS` | What exact behaviors and qualities must hold? | Atomic `FR`/`NFR`, business rules, roles/access, constraints, acceptance |
-| 04 | `04_Flows` | How do actors reach goals, including failure paths? | Use cases, activity/user flows, BPMN/DFD if relevant, business states |
+| 02 | `02_PRD` | What capabilities and experiences are required? | Personas, global use case catalog (`UC` IDs: actors to goals), user stories, feature priority, release boundaries |
+| 03 | `03_SRS` | What exact behaviors and qualities must hold? | Atomic `FR`s grouped by feature (global IDs, each tracing to a `UC` or `BR`), system-wide and feature-specific `NFR`s, business rules, roles/access, constraints, acceptance |
+| 04 | `04_Flows` | How do actors reach goals, including failure paths? | One specification per use case (main, alternative, failure flows), activity/user flows, BPMN/DFD if relevant, business states |
 | 05 | `05_UX` | How do users interact with the interface? | Navigation, wireframes, loading/empty/error states, accessibility (skip if no UI) |
 | 06 | `06_Architecture` | How is the system decomposed and why? | Context/container/component views, boundaries, ADRs, tradeoffs, domain model |
 | 07 | `07_Data_Model` | What data is stored and how is integrity enforced? | Logical/physical model, field dictionary, keys/indexes, ownership, retention, migrations |
 | 08 | `08_API_Integration` | How do components and external systems exchange data? | Endpoints/events, auth/scope, schemas, errors, versioning, idempotency/retries |
 | 09 | `09_Security_Quality` | Which controls close security, privacy, and NFR risks? | Threat/trust boundaries, server authz, secrets, PII controls, resilience design |
 | 10 | `10_Test_Plan` | How will acceptance criteria and risks be verified? | Test basis, `TC` catalog, fixtures, environments, performance/failure test methods |
-| 11 | `11_Traceability` | Does every requirement map to design, implementation, and tests? | RTM: `FR/NFR -> Design/Diagram -> Component/Data/API -> TC -> Evidence/Status` |
+| 11 | `11_Traceability` | Does every requirement map to design, implementation, and tests? | RTM: `UC/BR -> FR/NFR -> Design/Diagram -> Component/Data/API -> TC -> Evidence/Status` |
 | 12 | `12_Implementation_Plan` | What is the slice order, dependency graph, and DoD? | Vertical slices, checklist, owners, phase gates |
 | 13 | `13_Operations` | How is the system released, observed, and recovered? | Topology, release/rollback, health/readiness, observability, backup/restore |
 | 14 | `14_Verification` | What has actually been proven? | Executed commands, revision/environment, defects, evidence per stage |

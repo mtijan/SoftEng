@@ -37,30 +37,75 @@ Copy only the sections needed for the current scope. Never fill unknown commerci
 - Open decisions requiring user input:
 ```
 
-## 4. Functional Requirements (`FR`) Table
+## 4. Use Case Catalog (`UC`), Global Map
 
-| ID | Requirement | Rationale / Source | Priority | Acceptance Criteria (Verifiable) | Risks / Dependencies | Status |
+One list for the whole system (or one per large bounded context) so every actor's goals are visible together. Draw the matching Use Case diagram with `design-architecture`.
+
+| UC ID | Use Case (Verb + Goal) | Primary Actor | Supporting Actors / Systems | Feature / Module | Priority | Linked FR |
 | --- | --- | --- | --- | --- | --- | --- |
-| `FR-001` | Authorized actor can `<observable behavior>` | `<Business goal / user need>` | `P0` | Given `<precondition>`, when `<action>`, then `<observable result>`; unauthorized actor receives `<denial>` with zero data leakage | `<Dependency / risk>` | `Planned` |
+| `UC-001` | `<Submit order>` | `<Customer>` | `<Payment provider>` | `<Ordering>` | `P0` | `FR-001`, `FR-002` |
+
+## 5. Use Case Specification (One per `UC`)
+
+```markdown
+### UC-001: <Verb + Goal>
+- **Primary actor:** <who starts it>
+- **Supporting actors / systems:** <who or what else takes part>
+- **Trigger:** <event that starts it>
+- **Preconditions:** <what must already be true>
+- **Main flow:**
+  1. <actor step>
+  2. <system response>
+- **Alternative flows:** <valid variations, each with the step it branches from>
+- **Failure flows:** <unauthorized, invalid input, duplicate, external failure, and what the actor sees>
+- **Postconditions:** <state on success> / <guarantee on failure>
+- **Business rules:** <BR-xxx>
+- **Linked requirements:** <FR-xxx, NFR-xxx>
+```
+
+## 6. Functional Requirements (`FR`), Grouped by Feature
+
+```markdown
+### Feature: <Ordering>
+```
+
+| ID | Requirement | Use Case / Business Rule | Priority | Acceptance Criteria (Verifiable) | Risks / Dependencies | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| `FR-001` | Authorized actor can `<observable behavior>` | `UC-001` | `P0` | Given `<precondition>`, when `<action>`, then `<observable result>`; unauthorized actor receives `<denial>` with zero data leakage | `<Dependency / risk>` | `Planned` |
 
 Rules:
 - One atomic behavior per `FR`.
+- Number `FR`s once across the whole system. A feature heading groups them; it never restarts the numbering.
+- Every `FR` cites the `UC` or `BR` it comes from. An `FR` with neither is scope creep or a missing use case.
 - One `FR` may map to multiple test cases (`TC`); avoid forcing a 1:1 ratio.
 - Express acceptance with testable conditions (Given/When/Then or explicit input -> output rules).
 
-## 5. Non-Functional Requirements (`NFR`) Table
+## 7. Non-Functional Requirements (`NFR`)
+
+### System-Wide (every feature inherits these)
 
 | ID | Quality Characteristic | Metric & Unit | Target | Workload / Conditions | Verification Method | Evidence | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `NFR-001` | Performance / Latency | p95 response time (`ms`) | `<Target>` | `<Concurrency, dataset size, hardware>` | `<Benchmark script / tool>` | `None yet` | `Planned` |
 
-## 6. Standards Tailoring & Gap Table
+### Feature-Specific (only where a feature differs)
+
+| ID | Feature | Overrides / Adds To | Quality Characteristic | Metric & Unit | Target | Workload / Conditions | Verification Method | Evidence | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `NFR-010` | `<Reporting>` | Overrides `NFR-001` for this feature | Performance / Latency | Report generation time (`s`) | `<Target>` | `<Largest expected report>` | `<Benchmark script / tool>` | `None yet` | `Planned` |
+
+Rules:
+- State a system-wide `NFR` once. Do not copy it into each feature.
+- Add a feature-specific `NFR` only when a feature needs a different or additional target, and name the system-wide `NFR` it overrides or adds to.
+- A feature-specific `NFR` that loosens a system-wide one needs an explicit, recorded decision.
+
+## 8. Standards Tailoring & Gap Table
 
 | Standard & Verified Edition | Classification | Selected Scope | Mapped Artifacts | Evidence | Known Gaps | Review Trigger |
 | --- | --- | --- | --- | --- | --- | --- |
 | `<ISO/IEC ... :YYYY>` | `Mandatory \| Org Baseline \| Selected Reference \| N/A` | `<Topics applied>` | `<Docs/tests>` | `<Links or Planned>` | `<Explicit gap>` | `<When to revisit>` |
 
-## 7. Brownfield Delta-Spec (`propose -> apply -> archive`)
+## 9. Brownfield Delta-Spec (`propose -> apply -> archive`)
 
 Use on existing/legacy repositories that do not maintain a full 18-document baseline yet. Keep the delta under one page; archive it into living docs after merge.
 

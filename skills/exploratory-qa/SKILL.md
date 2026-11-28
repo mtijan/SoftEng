@@ -1,12 +1,11 @@
 ---
 name: exploratory-qa
 description: >-
-  Run structured exploratory QA against a running application across browser
-  UI, HTTP API, CLI, background jobs, and webhooks, plus concrete operational
-  checks for accessibility, performance profiling, dependency/CVE audits, and
-  observability instrumentation. Use after implementation or before release to
-  verify real runtime behavior, reproduce regressions, or produce a read-only
-  QA report.
+  Test the running application like a skeptical user and operator, across
+  browser UI, HTTP API, CLI, background jobs, and webhooks, with measured
+  accessibility, performance, dependency-vulnerability, and logging checks. Use
+  after implementation or before release to verify real behavior or reproduce a
+  reported problem.
 ---
 
 # Exploratory QA

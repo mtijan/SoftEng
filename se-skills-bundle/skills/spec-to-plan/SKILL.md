@@ -1,10 +1,10 @@
 ---
 name: spec-to-plan
 description: >-
-  Convert approved requirements and architectural contracts into independently
-  deliverable vertical slices, a Requirements Traceability Matrix (RTM), a
-  risk-based Test Plan, and a phased Implementation Checklist. Use after specs
-  and architecture are aligned and before writing production code.
+  Break approved requirements and architecture into thin end-to-end slices, with
+  acceptance tests, a traceability matrix (RTM), a test plan, tickets, and a
+  STATE.md tracker. Use when specs and design are agreed and the work is too
+  large for one change.
 ---
 
 # Spec to Plan
@@ -40,7 +40,7 @@ Follow the slicing heuristics in [vertical-slicing-and-rtm.md](./references/vert
 Using templates in [vertical-slicing-and-rtm.md](./references/vertical-slicing-and-rtm.md):
 - Create `TC-xxx` entries mapping preconditions, inputs, expected results, target environment, and test level (unit, integration, contract, browser/E2E, benchmark).
 - Leave `Actual Result / Evidence` as `Not run` / `Planned`—never pre-fill passing statuses.
-- Build the RTM linking `FR/NFR -> Acceptance -> Design/Diagram -> Component/Data/API -> TC -> Evidence/Stage`.
+- Build the RTM linking `UC/BR -> FR/NFR -> Acceptance -> Design/Diagram -> Component/Data/API -> TC -> Evidence/Stage`.
 
 ### Step 4: Produce the Implementation Checklist, Tickets & Persistent `STATE.md`
 - Order checklist items by slice dependency.

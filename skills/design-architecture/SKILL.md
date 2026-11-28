@@ -1,11 +1,11 @@
 ---
 name: design-architecture
 description: >-
-  Design deep-module architectures, compare radically different interface
-  alternatives ("Design It Twice"), author ADRs, define data/API/security
-  contracts, and select purpose-driven diagrams from a 32-diagram catalog
-  (UML, BPMN, ERD, DFD, C4). Use before implementing non-trivial features or
-  changing system boundaries, schemas, or APIs.
+  Design module boundaries, data models, and API and security contracts before
+  coding: compare two or three real alternatives, record the choice in an ADR,
+  and draw only the diagrams that answer a question (such as ERD, sequence, or
+  C4). Use before building a non-trivial feature or changing system boundaries,
+  schemas, or APIs.
 ---
 
 # Design Architecture

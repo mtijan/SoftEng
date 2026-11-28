@@ -1,11 +1,10 @@
 ---
 name: docs-portal-and-drift
 description: >-
-  Scaffold a structured docs workspace, maintain machine-readable JSON catalogs
-  (requirements, API, data, diagram coverage, manifest, document order), run
-  automated drift validation, and build a zero-CDN offline HTML/SVG
-  documentation portal. Use when setting up or synchronizing full engineering
-  documentation and portals.
+  Set up a structured docs folder with machine-readable catalogs, check that
+  docs, diagrams, and catalogs have not drifted apart, and build an offline HTML
+  documentation portal. Use when creating or syncing formal engineering docs or
+  publishing them as a portal.
 ---
 
 # Docs Portal and Drift Validation

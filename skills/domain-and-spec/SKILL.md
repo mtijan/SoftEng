@@ -1,12 +1,11 @@
 ---
 name: domain-and-spec
 description: >-
-  Define ubiquitous domain language (GLOSSARY.md), structured requirements
-  (BRD, PRD, SRS) or brownfield delta-specs (propose Added, Modified, and
-  Removed behaviors on legacy codebases) with stable FR/NFR IDs, measurable
-  acceptance criteria, and proportional ISO standards tailoring. Use after
-  clarifying requirements or when establishing/updating formal project contracts
-  before architecture and implementation.
+  Turn clarified goals into testable contracts: a glossary of domain terms,
+  requirements (PRD, SRS, or a delta-spec for a legacy codebase) with stable
+  FR/NFR IDs and pass/fail acceptance criteria, and honest mapping to standards
+  such as ISO. Use after requirements are clarified and before architecture or
+  implementation.
 ---
 
 # Domain and Specification
@@ -17,7 +16,7 @@ Turn clarified goals into crisp, testable, domain-consistent contracts before te
 
 1. **Business before technology:** Follow the logical reading order from business intent to testable requirements before prescribing technical solutions. See [documentation-order.md](./references/documentation-order.md).
 2. **Proportional depth:** Never force the full 18-document set (see [documentation-order.md](./references/documentation-order.md)) onto a small feature or single-module change. Scale artifacts to project risk, maturity, and organizational obligations.
-3. **Stable contract IDs:** Assign and preserve stable identifiers (`FR-001`, `NFR-001`, `BR-001`). Never renumber active IDs when reordering files; explicitly mark deprecated contracts and explain replacements.
+3. **Stable contract IDs:** Assign and preserve stable identifiers (`UC-001`, `FR-001`, `NFR-001`, `BR-001`). Number each type once across the whole system, never restarting per feature or document; feature headings group IDs for reading. Never renumber active IDs when reordering files; explicitly mark deprecated contracts and explain replacements.
 4. **Testable requirements only:** Every FR must have verifiable acceptance criteria. Every NFR must specify metric, unit, target, workload/conditions, and measurement method. Reject vague adjectives ("fast", "secure", "scalable").
 5. **Honest standard claims:** Standards are selected references with explicit tailoring and evidence mappings. Never claim full ISO compliance, certification, or clause conformance without inspecting normative text and verifying evidence.
 6. **Contracts do not wait for code:** When no codebase or answers are available yet, still draft the glossary and `FR`/`NFR` with explicit assumption markers; mark them `Draft` rather than skipping them.
@@ -36,6 +35,12 @@ Select the minimum required templates from [spec-templates.md](./references/spec
 - **Small change / single feature:** One unified Feature Spec / PRD containing Problem, Scope/Out-of-Scope, User Stories, `FR`/`NFR` table, Acceptance Criteria, and Risks.
 - **Full system / multi-module baseline:** Separate `01_BRD.md` (why & business outcomes), `02_PRD.md` (user journeys, capabilities, release boundaries), and `03_SRS.md` (atomic `FR`/`NFR`, business rules, RBAC/access rules, constraints, dependencies).
 
+For new systems and features (not delta-specs), structure use cases and requirements the same way at every depth:
+- **Use cases:** one global `UC` catalog mapping actors to goals (`02_PRD` or the compact spec), and one specification per use case with actor, trigger, preconditions, main, alternative, and failure flows, and postconditions (`04_Flows` or the compact spec).
+- **Functional requirements:** grouped under feature or module headings, each tracing to a `UC` or `BR`.
+- **Non-functional requirements:** a system-wide section every feature inherits, plus a feature-specific section only where a feature tightens or adds to a system-wide `NFR`, naming the one it overrides.
+- If `grill-requirements` agreed a requirements inventory, follow it. When the specification adds, drops, or merges items, show the change to the user instead of making it silently.
+
 For every behavioral change to an existing system:
 - Identify affected `FR`/`NFR` IDs first.
 - Check downstream impact across UI, domain rules, API/events, data, authorization, and operations.
@@ -51,14 +56,17 @@ When the project involves quality governance, compliance expectations, or a new 
 Verify that:
 - Every term matches `GLOSSARY.md`.
 - Every `FR` is singular, prioritized, traceable to a business need, and has pass/fail acceptance criteria.
-- Every `NFR` distinguishes *target* from *measured proof*.
+- Every `UC` has at least one `FR`, and every `FR` traces to a `UC` or `BR`.
+- Every `NFR` distinguishes *target* from *measured proof*, and every feature-specific `NFR` names the system-wide `NFR` it tightens or adds to.
 - No stack, database, or deployment choice is prematurely hardcoded as a requirement unless mandated by a real constraint.
 - Next step is clear: hand off to `design-architecture` to design interfaces, ADRs, data/API contracts, and diagrams.
 
 ## Anti-Patterns to Reject
 - NFRs such as "fast", "secure", or "scalable" with no metric, unit, target, workload, and measurement method.
 - Inventing prices, quotas, SLAs, or provider choices to fill a template — mark them `TBD` with an owner instead.
-- Renumbering active `FR`/`NFR` IDs while reorganizing documents.
+- Renumbering active `FR`/`NFR` IDs while reorganizing documents, or restarting numbering in each feature section.
+- Splitting, merging, or padding requirements to reach a count nobody mandated.
+- Copying a system-wide `NFR` into every feature section instead of stating it once and listing only real feature-specific differences.
 - Claiming "ISO compliant" or citing clause numbers from memory without reading the normative text.
 - Producing separate BRD, PRD, and SRS documents for a single-feature change.
 - Encoding the chosen framework or database as a requirement when no real constraint mandates it.

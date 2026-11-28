@@ -767,14 +767,7 @@ async function main() {
         `Node ${report.environment.nodeVersion}, 0 external deps\n`
     );
 
-    console.log(`1. Comparative Rubric Standings (${rubricResults.dimensionCount} Dimensions, Weighted /100):`);
-    for (const row of report.rubricStandings) {
-      console.log(
-        `   - ${row.name.padEnd(38)} ${String(row.weightedScore100).padStart(5)} / 100  (avg ${row.averageOutOf5}/5)`
-      );
-    }
-
-    console.log("\n2. Context Efficiency (Progressive Disclosure):");
+    console.log("1. Context Efficiency (Progressive Disclosure):");
     console.log(
       `   - ${contextFootprint.skillCount} skills | avg ${contextFootprint.avgSkillLines} lines (~${contextFootprint.avgSkillTokens} tokens) per SKILL.md`
     );
@@ -785,21 +778,30 @@ async function main() {
       `   - Single-skill activation savings vs monolithic load: ${contextFootprint.singleSkillActivationSavingPct}%`
     );
 
-    console.log(`\n3. Operational Tooling Latency (median over ${args.runs} runs):`);
+    console.log(`\n2. Operational Tooling Latency (median over ${args.runs} runs):`);
     for (const [op, stats] of Object.entries(latency)) {
       console.log(`   - ${op.padEnd(32)} median ${stats.medianMs} ms (min ${stats.minMs} / max ${stats.maxMs})`);
     }
 
     console.log(
-      `\n4. Catalog & Portal Fault Injection (${faultInjection.totalCases} cases: ${faultInjection.confusionMatrix.tn + faultInjection.confusionMatrix.fp} clean + ${faultInjection.confusionMatrix.tp + faultInjection.confusionMatrix.fn} injected faults):`
+      `\n3. Catalog & Portal Fault Injection (${faultInjection.totalCases} cases: ${faultInjection.confusionMatrix.tn + faultInjection.confusionMatrix.fp} clean + ${faultInjection.confusionMatrix.tp + faultInjection.confusionMatrix.fn} injected faults):`
     );
     console.log(
       `   - TP=${faultInjection.confusionMatrix.tp} TN=${faultInjection.confusionMatrix.tn} FP=${faultInjection.confusionMatrix.fp} FN=${faultInjection.confusionMatrix.fn} | Precision=${faultInjection.precision} Recall=${faultInjection.recall} F1=${faultInjection.f1}`
     );
 
-    console.log("\n5. Empirical Eval Scenario Fixture Baselines:");
+    console.log("\n4. Empirical Eval Scenario Fixture Baselines:");
     for (const [scenario, fixture] of Object.entries(fixtures)) {
       console.log(`   - ${scenario} ${path.basename(fixture.fixturePath)}: ${fixture.passed ? "PASS" : "FAIL"} (${fixture.durationMs} ms)`);
+    }
+
+    console.log(
+      `\nAppendix: Author's Self-Assessed Rubric (${rubricResults.dimensionCount} dimensions, weighted /100; not a measurement):`
+    );
+    for (const row of report.rubricStandings) {
+      console.log(
+        `   - ${row.name.padEnd(38)} ${String(row.weightedScore100).padStart(5)} / 100  (avg ${row.averageOutOf5}/5)`
+      );
     }
 
     if (args.write) {

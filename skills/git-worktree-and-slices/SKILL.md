@@ -1,11 +1,11 @@
 ---
 name: git-worktree-and-slices
 description: >-
-  Isolate feature or vertical-slice development in dedicated Git worktrees,
-  verify a clean baseline before editing, coordinate parallel subagents only on
-  disjoint file scopes, and safely finish or clean up branches with explicit
-  user authorization. Use after spec-to-plan before executing multi-slice work
-  or whenever workspace isolation is needed.
+  Isolate work in a dedicated Git worktree and branch, confirm the baseline
+  passes before editing, run parallel agents only on slices that touch different
+  files, and finish or clean up branches only with the user's approval. Use
+  before multi-slice or parallel work, or whenever the main working tree must
+  stay untouched.
 ---
 
 # Git Worktree and Parallel Slices

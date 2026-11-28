@@ -1,12 +1,11 @@
 ---
 name: security-hardening
 description: >-
-  Design, implement, and audit foundational application and database security
-  controls including database Row-Level Security (RLS) and tenant isolation,
-  layered rate limiting and anti-abuse budgets, server-side authorization and
-  IDOR defense, injection and SSRF mitigation, secret/PII hygiene, and security
-  headers/CORS. Use when designing auth or multi-tenant data stores, hardening
-  APIs before release, or conducting a focused security audit.
+  Build and audit core security controls, each proven by negative tests: tenant
+  isolation and row-level security (RLS), rate limiting, server-side
+  authorization (IDOR), injection and SSRF defenses, secret and personal-data
+  handling, and headers/CORS. Use when designing auth or multi-tenant data,
+  hardening an API, or auditing security.
 ---
 
 # Security Hardening

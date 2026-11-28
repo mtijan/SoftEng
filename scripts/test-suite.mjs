@@ -21,6 +21,7 @@ const SCRIPTS = {
   worktreeHelper: path.join(REPO_ROOT, "skills", "git-worktree-and-slices", "scripts", "worktree-helper.mjs"),
   lintSkills: path.join(REPO_ROOT, "skills", "write-and-eval-skill", "scripts", "lint-skills.mjs"),
   routingEval: path.join(REPO_ROOT, "benchmarks", "routing-eval", "run-routing-eval.mjs"),
+  checkBundle: path.join(REPO_ROOT, "scripts", "check-bundle.mjs"),
 };
 
 async function runNode(scriptPath, args = []) {
@@ -647,6 +648,56 @@ async function main() {
       const review = await readFile(path.join(REPO_ROOT, "skills", "review-and-verify", "SKILL.md"), "utf8");
       assert(/Mini-Spec's acceptance criteria are the contract/.test(tdd), "tdd-implement must accept the Mini-Spec as the contract");
       assert(/Standard Path change cross an escalation trigger/.test(review), "review-and-verify must flag missed escalations");
+    });
+
+    await test("requirements inventory: use cases, global IDs, per-feature FRs, and scoped NFRs are agreed and templated", async () => {
+      const read = (...parts) => readFile(path.join(REPO_ROOT, "skills", ...parts), "utf8");
+      const checks = [
+        [await read("grill-requirements", "SKILL.md"), [
+          /Phase 4: Agree the Requirements Inventory/,
+          /1\. \*\*Global use cases:\*\*[\s\S]*2\. \*\*System-wide NFRs:\*\*[\s\S]*3\. \*\*Per use case:\*\*[\s\S]*4\. \*\*Global review:\*\*/,
+          /With about five use cases or fewer, show them all in one table/,
+          /never ask the user for a target number/,
+          /mark the inventory `Draft` and revisit it after the first prototype/,
+          /Requirements Inventory\*\* \(from Phase 4/,
+        ]],
+        [await read("grill-requirements", "references", "question-tree-checklist.md"), [/Use Case Catalog/, /Requirements Inventory Check/, /never restarted per feature/]],
+        [await read("domain-and-spec", "SKILL.md"), [/`UC-001`, `FR-001`, `NFR-001`/, /every `FR` traces to a `UC` or `BR`/, /naming the one it overrides/]],
+        [await read("domain-and-spec", "references", "spec-templates.md"), [/Use Case Catalog \(`UC`\), Global Map/, /Use Case Specification \(One per `UC`\)/, /### System-Wide/, /### Feature-Specific/]],
+        [await read("spec-to-plan", "SKILL.md"), [/`UC\/BR -> FR\/NFR -> Acceptance/]],
+      ];
+      for (const [text, patterns] of checks) {
+        for (const pattern of patterns) assert(pattern.test(text), `requirements inventory rule missing: ${pattern}`);
+      }
+    });
+
+    await test("check-bundle.mjs passes on the repository and reports each kind of bundle drift", async () => {
+      const clean = await runNode(SCRIPTS.checkBundle, ["--json"]);
+      assert(clean.code === 0, `se-skills-bundle is out of sync; run npm run package:bundle:\n${clean.stdout}`);
+
+      const root = path.join(tempRoot, "bundle-drift");
+      const skillsCopy = path.join(root, "skills");
+      const bundleCopy = path.join(root, "se-skills-bundle");
+      await cp(path.join(REPO_ROOT, "skills"), skillsCopy, { recursive: true });
+      await cp(path.join(REPO_ROOT, "se-skills-bundle"), bundleCopy, { recursive: true });
+      const tddSkill = path.join(bundleCopy, "skills", "tdd-implement", "SKILL.md");
+      await writeFile(tddSkill, `${await readFile(tddSkill, "utf8")}\nEdited by hand.\n`);
+      await writeFile(path.join(bundleCopy, "skills", "diagnose-bug", "stray.md"), "stray\n");
+      await rm(path.join(bundleCopy, "skills", "agent-handoff"), { recursive: true, force: true });
+      const router = path.join(bundleCopy, "SKILL_ROUTER.md");
+      await writeFile(router, (await readFile(router, "utf8")).replace("## Step 1: Standard Path", "## Step 1: Removed"));
+
+      const drift = await runNode(SCRIPTS.checkBundle, ["--skills", skillsCopy, "--bundle", bundleCopy, "--json"]);
+      const report = JSON.parse(drift.stdout);
+      assert(drift.code !== 0 && !report.passed, "bundle drift must fail the check");
+      for (const expected of [
+        "Differs from skills/: tdd-implement/SKILL.md",
+        "Extra in bundle: diagnose-bug/stray.md",
+        "Missing from bundle: agent-handoff",
+        "SKILL_ROUTER.md does not match",
+      ]) {
+        assert(report.errors.some((error) => error.startsWith(expected)), `check-bundle must report "${expected}": ${drift.stdout}`);
+      }
     });
 
     console.log(`\nAll ${results.length} end-to-end tests passed.`);
