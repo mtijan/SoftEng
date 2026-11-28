@@ -26,7 +26,7 @@ Defines reading order, navigation groups, and Markdown files included in validat
 ```
 
 ## 2. `requirements.json`
-Tracks atomic `FR` and `NFR` contracts and RTM linkage.
+Tracks atomic `FR` and `NFR` contracts, use-case/business-rule traceability, scoped `NFR` overrides, and RTM linkage.
 
 ```json
 {
@@ -34,6 +34,8 @@ Tracks atomic `FR` and `NFR` contracts and RTM linkage.
     {
       "id": "FR-001",
       "type": "FR",
+      "useCase": "UC-001",
+      "feature": "Records",
       "priority": "P0",
       "title": "Authorized actor updates owned record",
       "source": "03_SRS.md",
@@ -41,10 +43,42 @@ Tracks atomic `FR` and `NFR` contracts and RTM linkage.
       "testCases": ["TC-001", "TC-002"],
       "status": "Planned",
       "evidence": ""
+    },
+    {
+      "id": "NFR-001",
+      "type": "NFR",
+      "scope": "system",
+      "priority": "P1",
+      "title": "Baseline API p95 latency <= 200ms",
+      "source": "03_SRS.md",
+      "acceptance": "p95 <= 200ms under documented load",
+      "testCases": [],
+      "status": "Planned",
+      "evidence": ""
+    },
+    {
+      "id": "NFR-010",
+      "type": "NFR",
+      "scope": "feature",
+      "feature": "Reporting",
+      "overrides": "NFR-001",
+      "priority": "P1",
+      "title": "Report export completes within 5s",
+      "source": "03_SRS.md",
+      "acceptance": "p95 export <= 5s on largest dataset",
+      "testCases": [],
+      "status": "Planned",
+      "evidence": ""
     }
   ]
 }
 ```
+
+Optional inventory fields (validated when present; may be omitted in legacy delta-specs):
+- `useCase`: `UC-xxx` or `BR-xxx` identifier; checked for presence in `source` and in an RTM table row.
+- `feature`: feature or module group name (required when `scope` is `"feature"`).
+- `scope`: `"system"` or `"feature"` (allowed only on `NFR` entries).
+- `overrides`: existing system-wide `NFR` ID tightened or added to (required when `scope` is `"feature"`).
 
 Allowed `status` values (canonical stage vocabulary used by every skill in this suite):
 - `Planned`

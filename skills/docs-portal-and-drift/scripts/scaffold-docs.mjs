@@ -137,6 +137,12 @@ Define the concrete business problem ${project} solves.
 ## Personas & User Stories
 - As an authorized actor, I want to manage PrimaryRecord safely so that business state stays consistent.
 
+## Use Case Catalog
+
+| UC ID | Use Case | Primary Actor | Supporting Systems | Feature | Priority | Linked FR |
+| --- | --- | --- | --- | --- | --- | --- |
+| UC-001 | Create PrimaryRecord | Authorized Actor | Primary Data Store | Core Records | P0 | FR-001 |
+
 ## Release Boundaries
 - **P0 (MVP):** Minimum vertical capabilities required for launch.
 - **P1 (Post-MVP):** Deferred enhancements.
@@ -145,19 +151,40 @@ Define the concrete business problem ${project} solves.
 
 ## Functional Requirements
 
-| ID | Requirement | Priority | Acceptance Criteria | Status |
-| --- | --- | --- | --- | --- |
-| FR-001 | Authorized actor can create a PrimaryRecord within their server-resolved scope | P0 | Authorized request returns 201 and persists record; unauthorized request returns 403 with zero data leak | Planned |
+### Feature: Core Records
+
+| ID | Requirement | Use Case / Business Rule | Priority | Acceptance Criteria | Status |
+| --- | --- | --- | --- | --- | --- |
+| FR-001 | Authorized actor can create a PrimaryRecord within their server-resolved scope | UC-001 | P0 | Authorized request returns 201 and persists record; unauthorized request returns 403 with zero data leak | Planned |
 
 ## Non-Functional Requirements
+
+### System-Wide
 
 | ID | Characteristic | Metric & Unit | Target | Workload / Conditions | Method | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | NFR-001 | Performance | p95 API latency (ms) | TBD | Define concurrency and dataset size | Automated benchmark | Planned |
+
+### Feature-Specific
+
+Add rows here only when a feature tightens or adds to a system-wide \`NFR\`, naming the \`NFR\` it overrides.
 `,
     "04_Flows.md": `# Processes & Flows
 
-Document use cases, activity flows, state transitions, and failure paths here.
+## Use Case Specifications
+
+### UC-001: Create PrimaryRecord
+- **Primary actor:** Authorized Actor
+- **Supporting systems:** Primary Data Store
+- **Trigger:** Actor submits a create-record request.
+- **Preconditions:** Actor holds a verified session with owner scope.
+- **Main flow:**
+  1. Actor submits \`POST /api/v1/records\` with an \`Idempotency-Key\` and record payload.
+  2. System resolves ownership scope from the session, persists \`PrimaryRecord\`, and returns \`201\`.
+- **Alternative flows:** Duplicate replay with the same \`Idempotency-Key\` and payload returns the original response.
+- **Failure flows:** Unauthorized scope returns \`403\` with zero state change; invalid payload returns \`400\`.
+- **Postconditions:** \`PrimaryRecord\` is persisted on success; zero partial writes on failure.
+- **Linked requirements:** \`FR-001\`, \`NFR-001\`
 
 ## System Context Overview
 
@@ -214,10 +241,10 @@ Document navigation, user states (empty, loading, error, success), and accessibi
 `,
     "11_Traceability.md": `# Requirements Traceability Matrix (RTM)
 
-| FR/NFR | Priority | Design / Diagram | API / Data | Test Cases | Evidence | Stage Status |
+| FR/NFR | Use Case / Business Rule / Priority | Design / Diagram | API / Data | Test Cases | Evidence | Stage Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR-001 | P0 | ADR-001, DIAG-001 | API-001, primary_records | TC-001, TC-002 | TBD | Planned |
-| NFR-001 | P1 | ADR-001 | API-001 | TBD | TBD | Planned |
+| FR-001 | UC-001 / P0 | ADR-001, DIAG-001 | API-001, primary_records | TC-001, TC-002 | TBD | Planned |
+| NFR-001 | System-wide / P1 | ADR-001 | API-001 | TBD | TBD | Planned |
 `,
     "12_Implementation_Plan.md": `# Implementation Plan & Vertical Slices
 
@@ -273,6 +300,8 @@ Separate claims strictly across **Planned**, **Local verified**, **Integration v
           {
             id: "FR-001",
             type: "FR",
+            useCase: "UC-001",
+            feature: "Core Records",
             priority: "P0",
             title: "Authorized actor can create a PrimaryRecord within server-resolved scope",
             source: "03_SRS.md",
@@ -284,6 +313,7 @@ Separate claims strictly across **Planned**, **Local verified**, **Integration v
           {
             id: "NFR-001",
             type: "NFR",
+            scope: "system",
             priority: "P1",
             title: "API response latency target defined and benchmarked under realistic workload",
             source: "03_SRS.md",
@@ -396,11 +426,37 @@ function buildMinimalProfile(project) {
 ## Glossary
 - **PrimaryRecord:** Core domain entity owned by an authorized actor.
 
-## Requirements
+## Use Case Catalog
 
-| ID | Requirement | Priority | Acceptance Criteria | Status |
-| --- | --- | --- | --- | --- |
-| FR-001 | Authorized actor creates PrimaryRecord within server-resolved scope | P0 | Returns 201 for owner; 403 for unauthorized actor | Planned |
+| UC ID | Use Case | Primary Actor | Feature | Priority | Linked FR |
+| --- | --- | --- | --- | --- | --- |
+| UC-001 | Create PrimaryRecord | Authorized Actor | Core Records | P0 | FR-001 |
+
+### UC-001: Create PrimaryRecord
+- **Primary actor:** Authorized Actor | **Trigger:** Submit create request | **Preconditions:** Verified owner session
+- **Main flow:** Validate payload and session scope, persist \`PrimaryRecord\`, return \`201\`.
+- **Failure flows:** Unauthorized actor receives \`403\` with zero state change; invalid payload receives \`400\`.
+- **Postconditions:** Record stored under server-resolved scope on success.
+
+## Functional Requirements
+
+### Feature: Core Records
+
+| ID | Requirement | Use Case / Business Rule | Priority | Acceptance Criteria | Status |
+| --- | --- | --- | --- | --- | --- |
+| FR-001 | Authorized actor creates PrimaryRecord within server-resolved scope | UC-001 | P0 | Returns 201 for owner; 403 for unauthorized actor | Planned |
+
+## Non-Functional Requirements
+
+### System-Wide
+
+| ID | Characteristic | Metric & Unit | Target | Workload / Conditions | Method | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| NFR-001 | Performance | p95 API latency (ms) | TBD | Define concurrency and dataset size | Automated benchmark | Planned |
+
+### Feature-Specific
+
+Add rows only when a feature tightens or adds to a system-wide \`NFR\`, naming the \`NFR\` it overrides.
 `,
     "02_Architecture.md": `# Architecture, Data & API Contracts
 
@@ -415,9 +471,10 @@ function buildMinimalProfile(project) {
 `,
     "03_Plan_RTM.md": `# Vertical Slices, Test Plan & RTM
 
-| FR | Slice | API / Data | Test Cases | Stage Status |
-| --- | --- | --- | --- | --- |
-| FR-001 | SLICE-01 | API-001, primary_records | TC-001, TC-002 | Planned |
+| FR/NFR | Use Case / Business Rule / Priority | Slice | API / Data | Test Cases | Stage Status |
+| --- | --- | --- | --- | --- | --- |
+| FR-001 | UC-001 / P0 | SLICE-01 | API-001, primary_records | TC-001, TC-002 | Planned |
+| NFR-001 | System-wide / P1 | SLICE-01 | API-001 | TBD | Planned |
 `,
     "04_Verification.md": `# Verification & Evidence
 
@@ -441,11 +498,25 @@ Record exact commands, timestamps, environment, git revision, and pass/fail outp
           {
             id: "FR-001",
             type: "FR",
+            useCase: "UC-001",
+            feature: "Core Records",
             priority: "P0",
             title: "Authorized actor creates PrimaryRecord within server-resolved scope",
             source: "01_Spec.md",
             acceptance: "Returns 201 for owner; 403 for unauthorized actor",
             testCases: ["TC-001", "TC-002"],
+            status: "Planned",
+            evidence: "",
+          },
+          {
+            id: "NFR-001",
+            type: "NFR",
+            scope: "system",
+            priority: "P1",
+            title: "API response latency target defined and benchmarked under realistic workload",
+            source: "01_Spec.md",
+            acceptance: "p95 latency measured against documented workload before release",
+            testCases: [],
             status: "Planned",
             evidence: "",
           },

@@ -10,6 +10,9 @@ import {
 } from "./lib/checks.mjs";
 
 const ALLOWED_REQ_STATUSES = new Set(CANONICAL_STAGE_STATUSES);
+const ALLOWED_REQ_TYPES = new Set(["FR", "NFR"]);
+const ALLOWED_NFR_SCOPES = new Set(["system", "feature"]);
+const USE_CASE_ID_RE = /^(?:UC|BR)-[A-Za-z0-9_-]+$/;
 
 const ALLOWED_DIAGRAM_STATUSES = new Set([
   "created",
@@ -271,7 +274,12 @@ async function main() {
       : null;
 
   const reqIds = new Set();
+  const reqById = new Map();
   if (reqCatalog) {
+    for (const req of reqCatalog.requirements || []) {
+      if (req && req.id && !reqById.has(req.id)) reqById.set(req.id, req);
+    }
+
     for (const req of reqCatalog.requirements || []) {
       if (!req.id || !req.type || !req.title || !req.priority) {
         errors.push(`Incomplete requirement entry: ${JSON.stringify(req)}`);
@@ -279,6 +287,47 @@ async function main() {
       }
       if (reqIds.has(req.id)) errors.push(`Duplicate requirement ID: ${req.id}`);
       reqIds.add(req.id);
+      if (!ALLOWED_REQ_TYPES.has(req.type)) {
+        errors.push(`Requirement "${req.id}" has invalid type "${req.type}" (allowed: FR, NFR)`);
+      }
+
+      if (req.useCase !== undefined && req.useCase !== null && req.useCase !== "") {
+        if (typeof req.useCase !== "string" || !USE_CASE_ID_RE.test(req.useCase)) {
+          errors.push(`Requirement "${req.id}" has invalid useCase "${req.useCase}" (expected UC-xxx or BR-xxx)`);
+        } else {
+          if (req.source && mdContents.has(req.source) && !containsId(mdContents.get(req.source), req.useCase)) {
+            warnings.push(`Requirement "${req.id}" traces to "${req.useCase}", which does not appear in narrative source ${req.source}`);
+          }
+          if (rtmDoc && !tableRowContainsId(mdContents.get(rtmDoc), req.useCase)) {
+            warnings.push(`Use case / business rule "${req.useCase}" mapped from "${req.id}" is missing in ${rtmDoc} (no table row references it)`);
+          }
+        }
+      }
+
+      if (req.scope !== undefined && req.scope !== null && req.scope !== "") {
+        if (req.type !== "NFR") {
+          errors.push(`Requirement "${req.id}" sets scope "${req.scope}", which is only allowed on NFR entries`);
+        } else if (!ALLOWED_NFR_SCOPES.has(req.scope)) {
+          errors.push(`Requirement "${req.id}" has invalid NFR scope "${req.scope}" (allowed: system, feature)`);
+        } else if (req.scope === "feature") {
+          if (typeof req.feature !== "string" || !req.feature.trim()) {
+            errors.push(`Feature-specific NFR "${req.id}" is missing "feature" name`);
+          }
+          if (typeof req.overrides !== "string" || !req.overrides.trim()) {
+            errors.push(`Feature-specific NFR "${req.id}" must specify "overrides" naming a system-wide NFR`);
+          } else {
+            const baseNfr = reqById.get(req.overrides);
+            if (!baseNfr || baseNfr.type !== "NFR" || baseNfr.scope === "feature") {
+              errors.push(`Feature-specific NFR "${req.id}" overrides unknown system-wide NFR "${req.overrides}"`);
+            } else if (req.source && mdContents.has(req.source) && !containsId(mdContents.get(req.source), req.overrides)) {
+              warnings.push(`Feature-specific NFR "${req.id}" overrides "${req.overrides}", which does not appear in narrative source ${req.source}`);
+            }
+          }
+        }
+      }
+      if (req.overrides !== undefined && req.overrides !== null && req.overrides !== "" && req.scope !== "feature") {
+        errors.push(`Requirement "${req.id}" sets "overrides" without scope "feature"`);
+      }
 
       let status = req.status;
       if (STAGE_STATUS_ALIASES.has(status)) {
